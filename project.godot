@@ -31,6 +31,10 @@ window/size/viewport_height=400
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
+[editor]
+
+movie_writer/movie_file="/Users/chris/Desktop/godot_movie.avi"
+
 [input_devices]
 
 sensors/enable_accelerometer=true
