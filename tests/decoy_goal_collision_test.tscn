@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://b5olbonfwbiut"]
 
-[ext_resource type="PackedScene" path="res://components/test_block.tscn" id="1_dccr2"]
+[ext_resource type="PackedScene" uid="uid://c05tki6uthh8n" path="res://components/test_block.tscn" id="1_dccr2"]
 [ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="2_kjflg"]
 [ext_resource type="Texture2D" uid="uid://ba050dm6op475" path="res://icon.svg" id="3_gtdr1"]
 

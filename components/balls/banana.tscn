@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bbpnhxblurnl1"]
 
 [ext_resource type="Script" uid="uid://bs1skkkypsyrc" path="res://components/balls/ball.gd" id="1_bewns"]
-[ext_resource type="Shader" path="res://shaders/outline.gdshader" id="2_0o5ji"]
+[ext_resource type="Shader" uid="uid://cerog158olh2l" path="res://shaders/outline.gdshader" id="2_0o5ji"]
 [ext_resource type="Texture2D" uid="uid://d0e7xky2vt6ae" path="res://art/banana_kawa_muke.png" id="2_c4pvv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0o5ji"]
