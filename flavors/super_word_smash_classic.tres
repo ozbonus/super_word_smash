@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="GameFlavor" load_steps=18 format=3 uid="uid://cefmgvkoglxi3"]
+
+[ext_resource type="PackedScene" uid="uid://b3hdxjsjxjce5" path="res://levels/level_14.tscn" id="1_2t0na"]
+[ext_resource type="Script" uid="uid://crhvguvwhwng" path="res://flavors/game_flavor.gd" id="1_egmjq"]
+[ext_resource type="PackedScene" uid="uid://bp4mujqw0io30" path="res://levels/level_01.tscn" id="2_7ljt7"]
+[ext_resource type="PackedScene" uid="uid://63xyumvsc0c8" path="res://levels/intro_1.tscn" id="2_rr6qy"]
+[ext_resource type="PackedScene" uid="uid://rj2ld1nmrofw" path="res://levels/intro_2.tscn" id="3_c6ri0"]
+[ext_resource type="PackedScene" uid="uid://dx27yr2yix4io" path="res://levels/level_02.tscn" id="3_xukpu"]
+[ext_resource type="PackedScene" uid="uid://1s3juadaw5ps" path="res://levels/intro_3.tscn" id="4_7fx5e"]
+[ext_resource type="PackedScene" uid="uid://cqghlcslul8tv" path="res://levels/level_04.tscn" id="4_skrsh"]
+[ext_resource type="PackedScene" uid="uid://c4htyah55wmnw" path="res://levels/level_05.tscn" id="5_kcr7i"]
+[ext_resource type="PackedScene" uid="uid://cn4dbqxsu8pli" path="res://levels/level_06.tscn" id="6_wrxyo"]
+[ext_resource type="PackedScene" uid="uid://b1ktdmpvoki42" path="res://levels/level_07.tscn" id="7_qn2b7"]
+[ext_resource type="PackedScene" uid="uid://bmjlk8l2ku416" path="res://levels/level_08.tscn" id="8_gnnx7"]
+[ext_resource type="PackedScene" uid="uid://ccfrdtya312cv" path="res://levels/level_09.tscn" id="9_qmdbk"]
+[ext_resource type="PackedScene" uid="uid://cn0nmiq1ts20e" path="res://levels/level_10.tscn" id="10_lb0gj"]
+[ext_resource type="PackedScene" uid="uid://cnqp52fo2juy8" path="res://levels/level_11.tscn" id="11_f8t58"]
+[ext_resource type="PackedScene" uid="uid://4q0y7g0jptar" path="res://levels/level_12.tscn" id="12_lw1d6"]
+[ext_resource type="PackedScene" uid="uid://tjbv6ugp6s3s" path="res://levels/level_13.tscn" id="13_131gw"]
+
+[resource]
+script = ExtResource("1_egmjq")
+id = &"classic"
+display_name = "Super Word Smash Classic"
+tutorial_levels = Array[PackedScene]([ExtResource("2_rr6qy"), ExtResource("3_c6ri0"), ExtResource("4_7fx5e")])
+main_levels = Array[PackedScene]([ExtResource("2_7ljt7"), ExtResource("3_xukpu"), ExtResource("4_skrsh"), ExtResource("5_kcr7i"), ExtResource("6_wrxyo"), ExtResource("7_qn2b7"), ExtResource("8_gnnx7"), ExtResource("9_qmdbk"), ExtResource("10_lb0gj"), ExtResource("11_f8t58"), ExtResource("12_lw1d6"), ExtResource("13_131gw")])
+coda_levels = Array[PackedScene]([ExtResource("1_2t0na")])
+metadata/_custom_type_script = "uid://crhvguvwhwng"
