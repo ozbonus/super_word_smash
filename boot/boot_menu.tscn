@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3 uid="uid://7uhs8nuyl5cu"]
+
+[ext_resource type="Script" uid="uid://dm2ikel7cvsa1" path="res://boot/boot_menu.gd" id="1_8im2v"]
+
+[node name="BootMenu" type="Node2D"]
+script = ExtResource("1_8im2v")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 90.0
+offset_right = 551.0
+offset_bottom = 399.0
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/CenterContainer"]
+layout_mode = 2
+text = "Boot Menu"
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer"]
+layout_mode = 2
+text = "Debug mode"
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/CenterContainer2"]
+layout_mode = 2
+text = "Flavor select"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer"]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Default"
+popup/item_0/id = 0
+popup/item_1/text = "All animals"
+popup/item_1/id = 1
+
+[node name="CenterContainer3" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/CenterContainer3"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/CenterContainer3/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Button" type="Button" parent="VBoxContainer/CenterContainer3/HBoxContainer/MarginContainer"]
+layout_mode = 2
+text = " Start "
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/CenterContainer3/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Button" type="Button" parent="VBoxContainer/CenterContainer3/HBoxContainer/MarginContainer2"]
+layout_mode = 2
+text = " Export log file "
