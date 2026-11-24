@@ -17,7 +17,8 @@ layout_mode = 2
 layout_mode = 2
 text = "Boot Menu"
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer"]
+[node name="DebugModeCheckbox" type="CheckBox" parent="VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Debug mode"
 
@@ -28,9 +29,9 @@ layout_mode = 2
 layout_mode = 2
 text = "Flavor select"
 
-[node name="OptionButton" type="OptionButton" parent="VBoxContainer"]
+[node name="FlavorSelector" type="OptionButton" parent="VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
-selected = 0
 item_count = 2
 popup/item_0/text = "Default"
 popup/item_0/id = 0
@@ -50,7 +51,8 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Button" type="Button" parent="VBoxContainer/CenterContainer3/HBoxContainer/MarginContainer"]
+[node name="StartButton" type="Button" parent="VBoxContainer/CenterContainer3/HBoxContainer/MarginContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 text = " Start "
 
@@ -61,6 +63,10 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Button" type="Button" parent="VBoxContainer/CenterContainer3/HBoxContainer/MarginContainer2"]
+[node name="ExportLogButton" type="Button" parent="VBoxContainer/CenterContainer3/HBoxContainer/MarginContainer2"]
+unique_name_in_owner = true
 layout_mode = 2
 text = " Export log file "
+
+[connection signal="toggled" from="VBoxContainer/DebugModeCheckbox" to="." method="_on_debug_mode_checkbox_toggled"]
+[connection signal="item_selected" from="VBoxContainer/FlavorSelector" to="." method="_on_option_button_item_selected"]
