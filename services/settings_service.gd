@@ -12,7 +12,7 @@ const LENGTH_STEP = 10.0
 
 var config := ConfigFile.new()
 var debug: bool
-var flavor: int
+var flavor: StringName
 
 
 func _ready() -> void:
@@ -26,7 +26,7 @@ func _ready() -> void:
     push_error("Could not load %s: %s" % [USER_SETTINGS_PATH, user_error])
 
   debug = config.get_value("debug", "enabled", false)
-  flavor = config.get_value("flavor", "flavor_id", 0)
+  flavor = config.get_value("flavor", "flavor_id")
 
 func set_debug(value: bool) -> void:
   debug = value
@@ -35,7 +35,7 @@ func set_debug(value: bool) -> void:
   print_debug("Debug mode toggled to %s" % value)
 
 
-func set_flavor(value: int) -> void:
+func set_flavor(value: StringName) -> void:
   flavor = value
   config.set_value("flavor", "flavor_id", value)
   config.save(USER_SETTINGS_PATH)
