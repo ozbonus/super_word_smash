@@ -65,3 +65,4 @@ text = " Export log file "
 
 [connection signal="toggled" from="VBoxContainer/DebugModeCheckbox" to="." method="_on_debug_mode_checkbox_toggled"]
 [connection signal="item_selected" from="VBoxContainer/FlavorSelector" to="." method="_on_option_button_item_selected"]
+[connection signal="pressed" from="VBoxContainer/CenterContainer3/HBoxContainer/MarginContainer/StartButton" to="." method="_on_start_button_pressed"]
