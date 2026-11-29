@@ -22,8 +22,8 @@ func _ready():
 	# are happening simultaneously.
 	Input.set_use_accumulated_input(false)
 	# This tells the ball to pay attention to the overall state of the game.
-	# "State" means what's currently happening - like "counting down", "playing",
-	# or "time's up!"
+	# "State" means what's currently happening - like "counting down" or
+	# "playing".
 	GameStateService.game_state.connect(_on_game_state)
 
 
@@ -75,12 +75,6 @@ func _on_game_state(state: Constants.GameState):
 			# Allow the ball to move during normal game play and also during the slow
 			# motion period that happens after reaching a goal.
 			freeze = false
-		Constants.GameState.TIMEUP:
-			# Completely stop movement when the game play timer finishes. Otherwise
-			# the ball might accidentally reach a goal after the game is over.
-			linear_velocity = Vector2.ZERO
-			angular_velocity = 0.0
-			freeze = true
 		# There are other game states (like showing the title screen or score), but
 		# there aren't any balls in the game during those times, so this line says
 		# we can safely ignore them.

@@ -66,8 +66,6 @@ func _on_game_state_changed(state: Constants.GameState) -> void:
 			_play_game_play_music()
 		Constants.GameState.SUCCESS:
 			pass
-		Constants.GameState.TIMEUP:
-			_stop_game_play_music()
 		Constants.GameState.PERFECT:
 			_stop_game_play_music()
 		Constants.GameState.FINISHED:

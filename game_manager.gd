@@ -5,7 +5,6 @@ signal counting_down ## Emitted when counting down to starting the first level.
 signal word_smashing ## Emitted when normal game play has begun.
 signal success_began ## Emitted upon hitting a correct target (not last level).
 signal success_ended ## Emitted a short while after the success_began signal
-signal outta_time_gg ## Emitted when the game play timer completes.
 signal perfect_clear ## Emitted when successfully finishing the last level.
 signal showing_score ## Emitted when showing the score screen.
 
@@ -38,10 +37,8 @@ func _ready():
 	word_smashing.connect(GameStateService.emit_playing_state)
 	success_began.connect(GameStateService.emit_success_state)
 	success_ended.connect(GameStateService.emit_playing_state)
-	outta_time_gg.connect(GameStateService.emit_timeup_state)
 	perfect_clear.connect(GameStateService.emit_perfect_state)
 	showing_score.connect(GameStateService.emit_finished_state)
-	TimerService.time_up.connect(_on_timeup)
 
 	if flavor.shuffle_main_levels:
 		var shuffled_levels := flavor.main_levels.duplicate()
@@ -70,13 +67,12 @@ func _load_title_screen() -> void:
 	showing_title.emit()
 
 
-func _start_new_game(game_length: float) -> void:
+func _start_new_game() -> void:
 	await _transition_out()
 	await _load_level(0)
 	counting_down.emit()
 	await _transition_in()
 	await count_down_message.play()
-	TimerService.start(game_length)
 	word_smashing.emit()
 
 
@@ -107,22 +103,10 @@ func next_level():
 
 
 func play_again():
-	TimerService.reset()
 	current_level_index = 0
 	await _transition_out()
 	_load_title_screen()
 	await _transition_in()
-
-
-func _on_timeup():
-	game_over_message.show_time_up()
-	outta_time_gg.emit()
-	await _dramatic_pause()
-	await _transition_out()
-	game_over_message.visible = false
-	_load_score_screen()
-	await _transition_in()
-
 
 func handle_success() -> void:
 	if current_level_index == levels.size() - 1:

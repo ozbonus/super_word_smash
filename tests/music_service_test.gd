@@ -9,7 +9,6 @@ extends Node
 @onready var game_state_counting_button: Button = %GameStateCountingButton
 @onready var game_state_playing_button: Button = %GameStatePlayingButton
 @onready var game_state_success_button: Button = %GameStateSuccessButton
-@onready var game_state_timeup_button: Button = %GameStateTimeupButton
 @onready var game_state_perfect_button: Button = %GameStatePerfectButton
 @onready var game_state_finished_button: Button = %GameStateFinishedButton
 
@@ -24,7 +23,6 @@ func _ready():
 	game_state_counting_button.pressed.connect(_on_game_state_counting_button_pressed)
 	game_state_playing_button.pressed.connect(_on_game_state_playing_button_pressed)
 	game_state_success_button.pressed.connect(_on_game_state_success_button_pressed)
-	game_state_timeup_button.pressed.connect(_on_game_state_timeup_button_pressed)
 	game_state_perfect_button.pressed.connect(_on_game_state_perfect_button_pressed)
 	game_state_finished_button.pressed.connect(_on_game_state_finished_button_pressed)
 
@@ -64,10 +62,6 @@ func _on_game_state_playing_button_pressed():
 
 func _on_game_state_success_button_pressed():
 	GameStateService.game_state.emit(Constants.GameState.SUCCESS)
-
-
-func _on_game_state_timeup_button_pressed():
-	GameStateService.game_state.emit(Constants.GameState.TIMEUP)
 
 
 func _on_game_state_perfect_button_pressed():
