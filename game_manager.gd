@@ -18,7 +18,6 @@ const TRANSITION_PROGRESS_MAX := 6.0
 @export_group("Levels")
 @export var final_tutorial_index: int = 0 ## The index of the last tutorial.
 @export var begin_coda_index: int = 0 ## The index of the first ending level.
-@export var shuffle_levels: bool = true
 @export var summary_screen: PackedScene
 
 @export_group("Timers")
