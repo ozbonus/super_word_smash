@@ -15,14 +15,6 @@ const SUCCESS_TIME_SCALE: float = 0.05
 const TRANSITION_PROGRESS_MIN := 0.0
 const TRANSITION_PROGRESS_MAX := 6.0
 
-@export_group("Levels")
-@export var final_tutorial_index: int = 0 ## The index of the last tutorial.
-@export var begin_coda_index: int = 0 ## The index of the first ending level.
-@export var shuffle_levels: bool = true
-@export var title_screen: PackedScene
-@export var levels: Array[PackedScene]
-@export var summary_screen: PackedScene
-
 @export_group("Timers")
 @export_range(0.1, 5.0, 0.1, "suffix:seconds") var transition_out_delay: float = 1.0
 @export_range(0.1, 5.0, 0.1, "suffix:seconds") var transition_duration: float = 0.5
@@ -32,7 +24,10 @@ const TRANSITION_PROGRESS_MAX := 6.0
 @onready var transition_screen: ColorRect = $CanvasLayer/TransitionScreen
 @onready var count_down_message: CanvasLayer = $CountDownMessage
 @onready var game_over_message: GameOverMessage = $CanvasLayer/GameOverMessage
+# Delay looking up the flavor until when the game manager is ready.
+@onready var flavor: GameFlavor = FlavorService.game_flavor
 
+var levels: Array[PackedScene]
 var current_level_index: int = 0
 var current_level_instance: Node2D
 
@@ -47,6 +42,15 @@ func _ready():
 	perfect_clear.connect(GameStateService.emit_perfect_state)
 	showing_score.connect(GameStateService.emit_finished_state)
 	TimerService.time_up.connect(_on_timeup)
+
+	if flavor.shuffle_main_levels:
+		var shuffled_levels := flavor.main_levels.duplicate()
+		shuffled_levels.shuffle()
+		levels = flavor.tutorial_levels + shuffled_levels + flavor.coda_levels
+		print_debug("Shuffling main levels.")
+	else:
+		levels = flavor.tutorial_levels + flavor.main_levels + flavor.coda_levels
+
 	_load_title_screen()
 
 
@@ -59,7 +63,7 @@ func _clear_current_level() -> void:
 
 func _load_title_screen() -> void:
 	await _clear_current_level()
-	current_level_instance = title_screen.instantiate()
+	current_level_instance = flavor.title_screen.instantiate()
 	level.add_child(current_level_instance)
 	var title_screen_instance := current_level_instance as TitleScreen
 	title_screen_instance.start_new_game.connect(_start_new_game)
@@ -68,8 +72,6 @@ func _load_title_screen() -> void:
 
 func _start_new_game(game_length: float) -> void:
 	await _transition_out()
-	if shuffle_levels:
-		_shuffle_levels()
 	await _load_level(0)
 	counting_down.emit()
 	await _transition_in()
@@ -80,7 +82,7 @@ func _start_new_game(game_length: float) -> void:
 
 func _load_score_screen() -> void:
 	await _clear_current_level()
-	current_level_instance = summary_screen.instantiate()
+	current_level_instance = flavor.finished_screen.instantiate()
 	level.add_child(current_level_instance)
 	var instance := current_level_instance as ScoreScreen
 	instance.play_again.connect(play_again)
@@ -147,17 +149,6 @@ func _perfect_game() -> void:
 	game_over_message.visible = false
 	_load_score_screen()
 	await _transition_in()
-
-
-func _shuffle_levels() -> void:
-	var tutorial_levels: Array[PackedScene] = levels.slice(0, final_tutorial_index + 1)
-	var normal_levels: Array[PackedScene] = levels.slice(final_tutorial_index + 1, begin_coda_index)
-	var coda_levels:Array[PackedScene] = levels.slice(begin_coda_index)
-
-	normal_levels.shuffle()
-
-	var new_levels_array := tutorial_levels + normal_levels + coda_levels
-	levels = new_levels_array
 
 
 func _dramatic_pause() -> void:

@@ -47,6 +47,12 @@ func _physics_process(_delta):
 		# and up/down parts.
 		var tilt_2d = Vector2(gravity.x, -gravity.y)
 		
+		# It's not always practical to have a real tablet for testing the game on,
+		# so this part allows us to simulate playing by using keyboard arrow keys.
+		var keyboard_tilt := Input.get_vector("tilt_left", "tilt_right", "tilt_up", "tilt_down")
+		if keyboard_tilt != Vector2.ZERO:
+			tilt_2d = keyboard_tilt * 3.0
+
 		# Check if the device is tilted more than just a little bit. This is like
 		# having a "dead zone" - small tilts don't do anything, which prevents the
 		# ball from wiggling when you're trying to hold the device still.
@@ -54,6 +60,7 @@ func _physics_process(_delta):
 			var adjusted_tilt := tilt_2d.normalized() * (tilt_2d.length() - DEAD_ZONE)
 			var force := adjusted_tilt * TILT_SENSITIVITY
 			apply_central_force(force)
+		
 
 
 # This function changes what the ball does based on the overall state of the

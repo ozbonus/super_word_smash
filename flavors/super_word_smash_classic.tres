@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="GameFlavor" load_steps=18 format=3 uid="uid://cefmgvkoglxi3"]
+[gd_resource type="Resource" script_class="GameFlavor" load_steps=20 format=3 uid="uid://cefmgvkoglxi3"]
 
 [ext_resource type="PackedScene" uid="uid://b3hdxjsjxjce5" path="res://levels/level_14.tscn" id="1_2t0na"]
 [ext_resource type="Script" uid="uid://crhvguvwhwng" path="res://flavors/game_flavor.gd" id="1_egmjq"]
 [ext_resource type="PackedScene" uid="uid://bp4mujqw0io30" path="res://levels/level_01.tscn" id="2_7ljt7"]
 [ext_resource type="PackedScene" uid="uid://63xyumvsc0c8" path="res://levels/intro_1.tscn" id="2_rr6qy"]
+[ext_resource type="PackedScene" uid="uid://c3jnqpoa4hb6y" path="res://levels/score_screen.tscn" id="2_xukpu"]
 [ext_resource type="PackedScene" uid="uid://rj2ld1nmrofw" path="res://levels/intro_2.tscn" id="3_c6ri0"]
 [ext_resource type="PackedScene" uid="uid://dx27yr2yix4io" path="res://levels/level_02.tscn" id="3_xukpu"]
 [ext_resource type="PackedScene" uid="uid://1s3juadaw5ps" path="res://levels/intro_3.tscn" id="4_7fx5e"]
@@ -17,11 +18,14 @@
 [ext_resource type="PackedScene" uid="uid://cnqp52fo2juy8" path="res://levels/level_11.tscn" id="11_f8t58"]
 [ext_resource type="PackedScene" uid="uid://4q0y7g0jptar" path="res://levels/level_12.tscn" id="12_lw1d6"]
 [ext_resource type="PackedScene" uid="uid://tjbv6ugp6s3s" path="res://levels/level_13.tscn" id="13_131gw"]
+[ext_resource type="PackedScene" uid="uid://cwmqdvpygwf8x" path="res://levels/title.tscn" id="16_skrsh"]
 
 [resource]
 script = ExtResource("1_egmjq")
 id = &"classic"
 display_name = "Super Word Smash Classic"
+title_screen = ExtResource("16_skrsh")
+finished_screen = ExtResource("2_xukpu")
 tutorial_levels = Array[PackedScene]([ExtResource("2_rr6qy"), ExtResource("3_c6ri0"), ExtResource("4_7fx5e")])
 main_levels = Array[PackedScene]([ExtResource("2_7ljt7"), ExtResource("3_xukpu"), ExtResource("4_skrsh"), ExtResource("5_kcr7i"), ExtResource("6_wrxyo"), ExtResource("7_qn2b7"), ExtResource("8_gnnx7"), ExtResource("9_qmdbk"), ExtResource("10_lb0gj"), ExtResource("11_f8t58"), ExtResource("12_lw1d6"), ExtResource("13_131gw")])
 coda_levels = Array[PackedScene]([ExtResource("1_2t0na")])

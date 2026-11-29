@@ -43,6 +43,6 @@ func set_flavor(flavor: GameFlavor) -> void:
   config.set_value("flavor", "flavor_id", flavor.id)
   var result := config.save(USER_SETTINGS_PATH)
   if result == OK:
-    print_debug("[Settings Service] '%s' (ID: %s) set as flavor." % [flavor.display_name, flavor.id])
+    print_debug("'%s' (ID: %s) set as flavor." % [flavor.display_name, flavor.id])
   else:
     push_error("Failed to save flavor value at %s: %s" % [USER_SETTINGS_PATH, result])
