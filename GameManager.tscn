@@ -31,9 +31,6 @@ shader_parameter/progress_bias = Vector2(1.3, 0)
 
 [node name="GameManager" type="Node"]
 script = ExtResource("1_p13vs")
-final_tutorial_index = 2
-begin_coda_index = 15
-shuffle_levels = false
 summary_screen = ExtResource("8_5me18")
 transition_duration = 1.0
 
