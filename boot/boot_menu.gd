@@ -26,3 +26,9 @@ func _on_debug_mode_checkbox_toggled(toggled_on: bool):
 
 func _on_option_button_item_selected(index: int):
 	FlavorService.set_flavor(FlavorService.flavors[index])
+
+
+func _on_start_button_pressed() -> void:
+	var result := get_tree().change_scene_to_file("res://GameManager.tscn")
+	if result != OK:
+		push_error("Could not load game manager: %s" % result)
