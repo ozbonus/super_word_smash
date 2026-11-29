@@ -6,7 +6,7 @@ extends Node2D
 func _ready() -> void:
 	# Set the debug mode checkbox to the current value as provided by the settings
 	# service.
-	debug_mode_checkbox.button_pressed = SettingsService.debug
+	debug_mode_checkbox.button_pressed = DebugService.active
 	
 	# Clear the flavor selector, then populate it with the list of flavors
 	# provided by the flavor service. Select the flavor that is the current
@@ -21,7 +21,7 @@ func _ready() -> void:
 
 
 func _on_debug_mode_checkbox_toggled(toggled_on: bool):
-	SettingsService.set_debug(toggled_on)
+	DebugService.set_debug(toggled_on)
 
 
 func _on_option_button_item_selected(index: int):
