@@ -6,7 +6,6 @@ extends Node
 @onready var click: AudioStreamPlayer = $Click
 @onready var count: AudioStreamPlayer = $Count
 @onready var go: AudioStreamPlayer = $Go
-@onready var timeup: AudioStreamPlayer = $Timeup
 @onready var applause: AudioStreamPlayer = $Applause
 @onready var fanfare: AudioStreamPlayer = $Fanfare
 
@@ -33,11 +32,6 @@ func play_count():
 
 func play_go():
 	go.play()
-
-
-func play_timeup():
-	timeup.play()
-	await timeup.finished
 
 
 func play_applause():

@@ -19,9 +19,6 @@ func emit_playing_state() -> void:
 func emit_success_state() -> void:
 	_emit_state(Constants.GameState.SUCCESS)
 
-func emit_timeup_state() -> void:
-	_emit_state(Constants.GameState.TIMEUP)
-
 func emit_perfect_state() -> void:
 	_emit_state(Constants.GameState.PERFECT)
 
