@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://der83pyfx450r"]
+
+[ext_resource type="Script" uid="uid://du7kumt0lh3dk" path="res://services/debug_service.gd" id="1_yq4g0"]
+
+[node name="DebugService" type="Node"]
+script = ExtResource("1_yq4g0")
