@@ -61,7 +61,6 @@ func _clear_current_level() -> void:
 
 func _load_title_screen() -> void:
 	await _clear_current_level()
-	# current_level_instance = title_screen.instantiate()
 	current_level_instance = flavor.title_screen.instantiate()
 	level.add_child(current_level_instance)
 	var title_screen_instance := current_level_instance as TitleScreen
