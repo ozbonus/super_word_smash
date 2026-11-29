@@ -15,9 +15,6 @@ const SUCCESS_TIME_SCALE: float = 0.05
 const TRANSITION_PROGRESS_MIN := 0.0
 const TRANSITION_PROGRESS_MAX := 6.0
 
-@export_group("Levels")
-@export var summary_screen: PackedScene
-
 @export_group("Timers")
 @export_range(0.1, 5.0, 0.1, "suffix:seconds") var transition_out_delay: float = 1.0
 @export_range(0.1, 5.0, 0.1, "suffix:seconds") var transition_duration: float = 0.5
@@ -85,7 +82,7 @@ func _start_new_game(game_length: float) -> void:
 
 func _load_score_screen() -> void:
 	await _clear_current_level()
-	current_level_instance = summary_screen.instantiate()
+	current_level_instance = flavor.finished_screen.instantiate()
 	level.add_child(current_level_instance)
 	var instance := current_level_instance as ScoreScreen
 	instance.play_again.connect(play_again)
