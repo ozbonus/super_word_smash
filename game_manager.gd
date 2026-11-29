@@ -32,6 +32,8 @@ const TRANSITION_PROGRESS_MAX := 6.0
 @onready var transition_screen: ColorRect = $CanvasLayer/TransitionScreen
 @onready var count_down_message: CanvasLayer = $CountDownMessage
 @onready var game_over_message: GameOverMessage = $CanvasLayer/GameOverMessage
+# Delay looking up the flavor until when the game manager is ready.
+@onready var flavor: GameFlavor = FlavorService.game_flavor
 
 var current_level_index: int = 0
 var current_level_instance: Node2D
@@ -59,7 +61,8 @@ func _clear_current_level() -> void:
 
 func _load_title_screen() -> void:
 	await _clear_current_level()
-	current_level_instance = title_screen.instantiate()
+	# current_level_instance = title_screen.instantiate()
+	current_level_instance = flavor.title_screen.instantiate()
 	level.add_child(current_level_instance)
 	var title_screen_instance := current_level_instance as TitleScreen
 	title_screen_instance.start_new_game.connect(_start_new_game)
