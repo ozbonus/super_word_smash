@@ -1,0 +1,11 @@
+[gd_scene load_steps=5 format=3 uid="uid://dk4w2d4hckhq"]
+
+[ext_resource type="Script" uid="uid://dkd2gs5ab850q" path="res://services/flavor_service.gd" id="1_41qab"]
+[ext_resource type="Script" uid="uid://crhvguvwhwng" path="res://flavors/game_flavor.gd" id="2_tu17p"]
+[ext_resource type="Resource" uid="uid://cefmgvkoglxi3" path="res://flavors/super_word_smash_classic.tres" id="3_2uj3y"]
+[ext_resource type="Resource" uid="uid://by4rbgacgdyst" path="res://flavors/animals.tres" id="4_2uj3y"]
+
+[node name="FlavorService" type="Node"]
+script = ExtResource("1_41qab")
+flavors = Array[ExtResource("2_tu17p")]([ExtResource("3_2uj3y"), ExtResource("4_2uj3y")])
+default_flavor = ExtResource("3_2uj3y")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="GameFlavor" load_steps=20 format=3 uid="uid://by4rbgacgdyst"]
+
+[ext_resource type="PackedScene" uid="uid://b3hdxjsjxjce5" path="res://levels/level_14.tscn" id="1_g52mt"]
+[ext_resource type="Script" uid="uid://crhvguvwhwng" path="res://flavors/game_flavor.gd" id="1_trxkk"]
+[ext_resource type="PackedScene" uid="uid://c3jnqpoa4hb6y" path="res://levels/score_screen.tscn" id="2_tpe3w"]
+[ext_resource type="PackedScene" uid="uid://bp4mujqw0io30" path="res://levels/level_01.tscn" id="3_0suh8"]
+[ext_resource type="PackedScene" uid="uid://dx27yr2yix4io" path="res://levels/level_02.tscn" id="4_b7i8v"]
+[ext_resource type="PackedScene" uid="uid://cqghlcslul8tv" path="res://levels/level_04.tscn" id="5_lfcpp"]
+[ext_resource type="PackedScene" uid="uid://c4htyah55wmnw" path="res://levels/level_05.tscn" id="6_yfdut"]
+[ext_resource type="PackedScene" uid="uid://cn4dbqxsu8pli" path="res://levels/level_06.tscn" id="7_5fv63"]
+[ext_resource type="PackedScene" uid="uid://b1ktdmpvoki42" path="res://levels/level_07.tscn" id="8_8hn8n"]
+[ext_resource type="PackedScene" uid="uid://bmjlk8l2ku416" path="res://levels/level_08.tscn" id="9_7g0u8"]
+[ext_resource type="PackedScene" uid="uid://ccfrdtya312cv" path="res://levels/level_09.tscn" id="10_pmol4"]
+[ext_resource type="PackedScene" uid="uid://cn0nmiq1ts20e" path="res://levels/level_10.tscn" id="11_05urh"]
+[ext_resource type="PackedScene" uid="uid://cnqp52fo2juy8" path="res://levels/level_11.tscn" id="12_57b6l"]
+[ext_resource type="PackedScene" uid="uid://4q0y7g0jptar" path="res://levels/level_12.tscn" id="13_oa5v1"]
+[ext_resource type="PackedScene" uid="uid://tjbv6ugp6s3s" path="res://levels/level_13.tscn" id="14_7mrgw"]
+[ext_resource type="PackedScene" uid="uid://cwmqdvpygwf8x" path="res://levels/title.tscn" id="16_fqwkq"]
+[ext_resource type="PackedScene" uid="uid://63xyumvsc0c8" path="res://levels/intro_1.tscn" id="17_6w5kt"]
+[ext_resource type="PackedScene" uid="uid://rj2ld1nmrofw" path="res://levels/intro_2.tscn" id="18_okc6b"]
+[ext_resource type="PackedScene" uid="uid://1s3juadaw5ps" path="res://levels/intro_3.tscn" id="19_baj0m"]
+
+[resource]
+script = ExtResource("1_trxkk")
+id = &"animals"
+display_name = "Animal Names"
+title_screen = ExtResource("16_fqwkq")
+finished_screen = ExtResource("2_tpe3w")
+tutorial_levels = Array[PackedScene]([ExtResource("17_6w5kt"), ExtResource("18_okc6b"), ExtResource("19_baj0m")])
+main_levels = Array[PackedScene]([ExtResource("3_0suh8"), ExtResource("4_b7i8v"), ExtResource("5_lfcpp"), ExtResource("6_yfdut"), ExtResource("7_5fv63"), ExtResource("8_8hn8n"), ExtResource("9_7g0u8"), ExtResource("10_pmol4"), ExtResource("11_05urh"), ExtResource("12_57b6l"), ExtResource("13_oa5v1"), ExtResource("14_7mrgw")])
+coda_levels = Array[PackedScene]([ExtResource("1_g52mt")])
+metadata/_custom_type_script = "uid://crhvguvwhwng"
