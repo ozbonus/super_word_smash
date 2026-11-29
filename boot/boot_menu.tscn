@@ -32,11 +32,6 @@ text = "Flavor select"
 [node name="FlavorSelector" type="OptionButton" parent="VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-item_count = 2
-popup/item_0/text = "Default"
-popup/item_0/id = 0
-popup/item_1/text = "All animals"
-popup/item_1/id = 1
 
 [node name="CenterContainer3" type="CenterContainer" parent="VBoxContainer"]
 layout_mode = 2

@@ -12,7 +12,7 @@ const LENGTH_STEP = 10.0
 
 var config := ConfigFile.new()
 var debug: bool
-var flavor: int
+var game_flavor_id: StringName
 
 
 func _ready() -> void:
@@ -26,17 +26,23 @@ func _ready() -> void:
     push_error("Could not load %s: %s" % [USER_SETTINGS_PATH, user_error])
 
   debug = config.get_value("debug", "enabled", false)
-  flavor = config.get_value("flavor", "flavor_id", 0)
+  game_flavor_id = config.get_value("flavor", "flavor_id")
 
 func set_debug(value: bool) -> void:
   debug = value
   config.set_value("debug", "enabled", value)
-  config.save(USER_SETTINGS_PATH)
-  print_debug("Debug mode toggled to %s" % value)
+  var result := config.save(USER_SETTINGS_PATH)
+  if result == OK:
+    print_debug("Debug mode toggled to %s." % value)
+  else:
+    push_error("Failed to save debug value at %s: %s" % [USER_SETTINGS_PATH, result])
 
 
-func set_flavor(value: int) -> void:
-  flavor = value
-  config.set_value("flavor", "flavor_id", value)
-  config.save(USER_SETTINGS_PATH)
-  print_debug("Flavor ID set to %s" % value)
+func set_flavor(flavor: GameFlavor) -> void:
+  game_flavor_id = flavor.id
+  config.set_value("flavor", "flavor_id", flavor.id)
+  var result := config.save(USER_SETTINGS_PATH)
+  if result == OK:
+    print_debug("[Settings Service] '%s' (ID: %s) set as flavor." % [flavor.display_name, flavor.id])
+  else:
+    push_error("Failed to save flavor value at %s: %s" % [USER_SETTINGS_PATH, result])
