@@ -19,7 +19,6 @@ const TRANSITION_PROGRESS_MAX := 6.0
 @export var final_tutorial_index: int = 0 ## The index of the last tutorial.
 @export var begin_coda_index: int = 0 ## The index of the first ending level.
 @export var shuffle_levels: bool = true
-@export var levels: Array[PackedScene]
 @export var summary_screen: PackedScene
 
 @export_group("Timers")
@@ -34,6 +33,7 @@ const TRANSITION_PROGRESS_MAX := 6.0
 # Delay looking up the flavor until when the game manager is ready.
 @onready var flavor: GameFlavor = FlavorService.game_flavor
 
+var levels: Array[PackedScene]
 var current_level_index: int = 0
 var current_level_instance: Node2D
 
@@ -48,6 +48,15 @@ func _ready():
 	perfect_clear.connect(GameStateService.emit_perfect_state)
 	showing_score.connect(GameStateService.emit_finished_state)
 	TimerService.time_up.connect(_on_timeup)
+
+	if flavor.shuffle_main_levels:
+		var shuffled_levels := flavor.main_levels.duplicate()
+		shuffled_levels.shuffle()
+		levels = flavor.tutorial_levels + shuffled_levels + flavor.coda_levels
+		print_debug("Shuffling main levels.")
+	else:
+		levels = flavor.tutorial_levels + flavor.main_levels + flavor.coda_levels
+
 	_load_title_screen()
 
 
@@ -69,8 +78,6 @@ func _load_title_screen() -> void:
 
 func _start_new_game(game_length: float) -> void:
 	await _transition_out()
-	if shuffle_levels:
-		_shuffle_levels()
 	await _load_level(0)
 	counting_down.emit()
 	await _transition_in()
