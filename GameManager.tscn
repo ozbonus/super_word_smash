@@ -87,6 +87,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_d7u1h")
+toggle_mode = true
 
 [node name="PlayerCountButtons" type="HFlowContainer" parent="GUI/VBoxContainer"]
 unique_name_in_owner = true
@@ -228,12 +229,6 @@ unique_name_in_owner = true
 layout_mode = 2
 alignment = 1
 
-[node name="NextLevelButton" type="Button" parent="GUI/VBoxContainer/OperatorControls"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-text = " Next "
-
 [node name="TitleScreenButton" type="Button" parent="GUI/VBoxContainer/OperatorControls"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 50)
@@ -251,6 +246,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 text = " Previous "
+
+[node name="NextLevelButton" type="Button" parent="GUI/VBoxContainer/OperatorControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = " Next "
 
 [node name="ToggleGoalCollisionSwitch" type="CheckButton" parent="GUI/VBoxContainer/OperatorControls"]
 unique_name_in_owner = true
