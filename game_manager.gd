@@ -25,6 +25,24 @@ const TRANSITION_PROGRESS_MAX := 6.0
 @onready var game_over_message: GameOverMessage = $CanvasLayer/GameOverMessage
 # Delay looking up the flavor until when the game manager is ready.
 @onready var flavor: GameFlavor = FlavorService.game_flavor
+@onready var toggle_gui_button: Button = $%ToggleGuiButton
+@onready var player_count_buttons: HFlowContainer = %PlayerCountButtons
+@onready var player_count_1_button: Button = %Players1
+@onready var player_count_2_button: Button = %Players2
+@onready var player_count_3_button: Button = %Players3
+@onready var player_count_4_button: Button = %Players4
+@onready var player_count_5_button: Button = %Players5
+@onready var player_count_6_button: Button = %Players6
+@onready var player_count_7_button: Button = %Players7
+@onready var player_count_8_button: Button = %Players8
+@onready var player_count_9_button: Button = %Players9
+@onready var player_count_10_button: Button = %Players10
+@onready var operator_controls: HFlowContainer = %OperatorControls
+@onready var title_screen_button: Button = %TitleScreenButton
+@onready var boot_screen_button: Button = %BootScreenButton
+@onready var previous_level_button: Button = %PreviousLevelButton
+@onready var next_level_button: Button = %NextLevelButton
+@onready var toggle_goal_collision_switch: CheckButton = %ToggleGoalCollisionSwitch
 
 var levels: Array[PackedScene]
 var current_level_index: int = 0
