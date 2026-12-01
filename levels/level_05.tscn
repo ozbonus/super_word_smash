@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=4 uid="uid://c4htyah55wmnw"]
+[gd_scene load_steps=8 format=4 uid="uid://c4htyah55wmnw"]
 
 [ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="1_g3bu7"]
 [ext_resource type="PackedScene" uid="uid://dnfj1y0e2b2uv" path="res://components/level_base_layers/forest_level.tscn" id="2_n8w53"]
 [ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="3_a6hey"]
 [ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="4_kdo1k"]
-[ext_resource type="PackedScene" uid="uid://br6t6px7iknxx" path="res://components/operator_controls.tscn" id="6_7wg3r"]
 [ext_resource type="PackedScene" uid="uid://c4pwkwm6g42xy" path="res://components/balls/book.tscn" id="6_g3bu7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jy02f"]
@@ -81,8 +80,6 @@ rotation = -1.5707964
 
 [node name="Book" parent="." instance=ExtResource("6_g3bu7")]
 position = Vector2(321, 119)
-
-[node name="OperatorControls" parent="." instance=ExtResource("6_7wg3r")]
 
 [editable path="Goal"]
 [editable path="Goal2"]

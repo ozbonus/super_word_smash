@@ -1,10 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://tjbv6ugp6s3s"]
+[gd_scene load_steps=7 format=3 uid="uid://tjbv6ugp6s3s"]
 
 [ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="1_4jwqm"]
 [ext_resource type="PackedScene" uid="uid://lqykvxod20gh" path="res://components/level_base_layers/city_street.tscn" id="2_0p6yj"]
 [ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="3_mb5ji"]
 [ext_resource type="PackedScene" uid="uid://maiy6kuvg3bw" path="res://components/balls/toilet.tscn" id="5_4jwqm"]
-[ext_resource type="PackedScene" uid="uid://br6t6px7iknxx" path="res://components/operator_controls.tscn" id="5_v27dr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1vqp"]
 resource_local_to_scene = true
@@ -55,8 +54,6 @@ text = "toilet"
 
 [node name="Focus" type="Node2D" parent="."]
 position = Vector2(566.5184, 301.20953)
-
-[node name="OperatorControls" parent="." instance=ExtResource("5_v27dr")]
 
 [node name="Toilet" parent="." instance=ExtResource("5_4jwqm")]
 position = Vector2(324, 109)

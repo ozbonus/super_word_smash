@@ -1,7 +1,6 @@
-[gd_scene load_steps=9 format=4 uid="uid://bp4mujqw0io30"]
+[gd_scene load_steps=8 format=4 uid="uid://bp4mujqw0io30"]
 
 [ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="1_mckh2"]
-[ext_resource type="PackedScene" uid="uid://br6t6px7iknxx" path="res://components/operator_controls.tscn" id="2_81a5f"]
 [ext_resource type="PackedScene" uid="uid://dnfj1y0e2b2uv" path="res://components/level_base_layers/forest_level.tscn" id="2_mllcm"]
 [ext_resource type="PackedScene" uid="uid://cbpttgcldmaxn" path="res://components/balls/hen.tscn" id="3_q7ibo"]
 [ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="4_cg8v6"]
@@ -83,8 +82,6 @@ tile_set = ExtResource("4_cg8v6")
 
 [node name="Focus" type="Node2D" parent="."]
 position = Vector2(97, 224)
-
-[node name="OperatorControls" parent="." instance=ExtResource("2_81a5f")]
 
 [editable path="Goal"]
 [editable path="Goal2"]

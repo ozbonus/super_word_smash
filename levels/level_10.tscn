@@ -1,10 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://cn0nmiq1ts20e"]
+[gd_scene load_steps=7 format=3 uid="uid://cn0nmiq1ts20e"]
 
 [ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="1_eoivg"]
 [ext_resource type="PackedScene" uid="uid://lqykvxod20gh" path="res://components/level_base_layers/city_street.tscn" id="1_tghxx"]
 [ext_resource type="PackedScene" uid="uid://skd2yfexd80c" path="res://components/balls/red_car.tscn" id="2_s4rsi"]
 [ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="3_b1vqp"]
-[ext_resource type="PackedScene" uid="uid://br6t6px7iknxx" path="res://components/operator_controls.tscn" id="5_tu44s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1vqp"]
 resource_local_to_scene = true
@@ -58,8 +57,6 @@ position = Vector2(90.20201, 336.29642)
 
 [node name="RedCar" parent="." instance=ExtResource("2_s4rsi")]
 position = Vector2(323, 110)
-
-[node name="OperatorControls" parent="." instance=ExtResource("5_tu44s")]
 
 [editable path="Goal"]
 [editable path="Goal2"]
