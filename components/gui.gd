@@ -93,14 +93,17 @@ func _reset() -> void:
 			child.visible = false
 	
 
+## Signal the game manager to skip to the next level, if possible.
 func _on_next_level_button_pressed():
 	next_level.emit()
 
 
+## Signal the game manager to end the current game and return to the title.
 func _on_title_screen_button_pressed():
 	restart.emit()
 
 
+## Immediately stop the current game and return to the boot menu
 func _on_boot_screen_button_pressed():
 	MusicService._stop()
 	var result := get_tree().change_scene_to_file("res://boot/boot_menu.tscn")
