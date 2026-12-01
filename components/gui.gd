@@ -26,8 +26,11 @@ func _create_player_count_buttons() -> void:
 		button.custom_minimum_size = Vector2(50, 50)
 		button.pressed.connect(_on_player_count_button_pressed.bind(count))
 		player_count_buttons.add_child(button)
+
 	next_level_button.pressed.connect(_on_next_level_button_pressed)
 	title_screen_button.pressed.connect(_on_title_screen_button_pressed)
+	boot_screen_button.pressed.connect(_on_boot_screen_button_pressed)
+
 	_reset()
 
 
@@ -103,3 +106,10 @@ func _on_next_level_button_pressed():
 
 func _on_title_screen_button_pressed():
 	restart.emit()
+
+
+func _on_boot_screen_button_pressed():
+	MusicService._stop()
+	var result := get_tree().change_scene_to_file("res://boot/boot_menu.tscn")
+	if result != OK:
+		push_error("Could not load boot menu: %s" % result)
