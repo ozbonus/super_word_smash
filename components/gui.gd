@@ -10,9 +10,7 @@ signal restart
 @onready var operator_controls: HFlowContainer = %OperatorControls
 @onready var title_screen_button: Button = %TitleScreenButton
 @onready var boot_screen_button: Button = %BootScreenButton
-@onready var previous_level_button: Button = %PreviousLevelButton
 @onready var next_level_button: Button = %NextLevelButton
-@onready var toggle_goal_collision_switch: CheckButton = %ToggleGoalCollisionSwitch
 
 func _ready():
 	GameStateService.game_state.connect(_on_game_state_change)
@@ -50,40 +48,31 @@ func _on_toggle_gui_button_toggled(toggled_on: bool):
 			player_count_buttons.visible = toggled_on
 			title_screen_button.visible = toggled_on
 			boot_screen_button.visible = toggled_on
-			if DebugService.active:
-				toggle_goal_collision_switch.visible = toggled_on
 		Constants.GameState.COUNTING:
 			title_screen_button.visible = toggled_on
 			next_level_button.visible = toggled_on
 			if DebugService.active:
 				boot_screen_button.visible = toggled_on
-				previous_level_button.visible = toggled_on
-				toggle_goal_collision_switch.visible = toggled_on
 		Constants.GameState.PLAYING:
 			title_screen_button.visible = toggled_on
 			next_level_button.visible = toggled_on
 			if DebugService.active:
 				boot_screen_button.visible = toggled_on
-				previous_level_button.visible = toggled_on
-				toggle_goal_collision_switch.visible = toggled_on
 		Constants.GameState.SUCCESS:
 			title_screen_button.visible = toggled_on
 			next_level_button.visible = toggled_on
 			if DebugService.active:
 				boot_screen_button.visible = toggled_on
-				toggle_goal_collision_switch.visible = toggled_on
 		Constants.GameState.PERFECT:
 			title_screen_button.visible = toggled_on
 			next_level_button.visible = toggled_on
 			if DebugService.active:
 				boot_screen_button.visible = toggled_on
-				toggle_goal_collision_switch.visible = toggled_on
 		Constants.GameState.FINISHED:
 			title_screen_button.visible = toggled_on
 			next_level_button.visible = toggled_on
 			if DebugService.active:
 				boot_screen_button.visible = toggled_on
-				toggle_goal_collision_switch.visible = toggled_on
 
 
 func _on_game_state_change(game_state: Constants.GameState):

@@ -50,22 +50,10 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 text = " Boot "
 
-[node name="PreviousLevelButton" type="Button" parent="VBoxContainer/OperatorControls"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-text = " Previous "
-
 [node name="NextLevelButton" type="Button" parent="VBoxContainer/OperatorControls"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 text = " Next "
-
-[node name="ToggleGoalCollisionSwitch" type="CheckButton" parent="VBoxContainer/OperatorControls"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-text = "Goal Collision"
 
 [connection signal="toggled" from="VBoxContainer/ToggleGuiButton" to="." method="_on_toggle_gui_button_toggled"]
