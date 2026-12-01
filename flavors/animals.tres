@@ -25,5 +25,4 @@ finished_screen = ExtResource("2_tpe3w")
 tutorial_levels = Array[PackedScene]([ExtResource("13_lfcpp"), ExtResource("14_yfdut"), ExtResource("19_baj0m")])
 main_levels = Array[PackedScene]([ExtResource("3_2h5yr"), ExtResource("4_2jams"), ExtResource("5_pjhtk"), ExtResource("6_b7ypk"), ExtResource("7_g52mt"), ExtResource("8_tpe3w"), ExtResource("9_0suh8"), ExtResource("10_b7i8v")])
 coda_levels = Array[PackedScene]([ExtResource("1_cescx")])
-shuffle_main_levels = false
 metadata/_custom_type_script = "uid://crhvguvwhwng"
