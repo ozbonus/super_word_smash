@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4aunntwrgfth"]
+
+[ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="1_pg0ra"]
+[ext_resource type="PackedScene" uid="uid://dnfj1y0e2b2uv" path="res://components/level_base_layers/forest_level.tscn" id="2_ykbno"]
+
+[node name="MForest" type="Node2D"]
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray(0, 0, 6, 0, 8, 0, 1, 0, 7, 0, 151, 0, 0, 0, 8, 0, 8, 0, 1, 0, 20, 0, 151, 0, 0, 0, 13, 0, 7, 0, 1, 0, 25, 0, 30, 0, 0, 0, 13, 0, 9, 0, 1, 0, 28, 0, 61, 0, 0, 0, 13, 0, 10, 0, 1, 0, 28, 0, 61, 0, 0, 0)
+tile_set = ExtResource("1_pg0ra")
+
+[node name="ForestLevel" parent="." instance=ExtResource("2_ykbno")]
+
+[node name="Focus" type="Node2D" parent="."]
+position = Vector2(341, 173)
+rotation = -1.5707964
