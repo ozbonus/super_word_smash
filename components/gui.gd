@@ -15,6 +15,10 @@ signal restart
 func _ready():
 	GameStateService.game_state.connect(_on_game_state_change)
 	_create_player_count_buttons()
+	next_level_button.pressed.connect(_on_next_level_button_pressed)
+	title_screen_button.pressed.connect(_on_title_screen_button_pressed)
+	boot_screen_button.pressed.connect(_on_boot_screen_button_pressed)
+	_reset()
 
 
 ## Populate a list of buttons to start the game with a certain number of
@@ -27,11 +31,6 @@ func _create_player_count_buttons() -> void:
 		button.pressed.connect(_on_player_count_button_pressed.bind(count))
 		player_count_buttons.add_child(button)
 
-	next_level_button.pressed.connect(_on_next_level_button_pressed)
-	title_screen_button.pressed.connect(_on_title_screen_button_pressed)
-	boot_screen_button.pressed.connect(_on_boot_screen_button_pressed)
-
-	_reset()
 
 
 ## Emit the signal to begin a game with the declared number of players.
