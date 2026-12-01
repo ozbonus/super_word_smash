@@ -105,7 +105,7 @@ func _on_title_screen_button_pressed():
 
 ## Immediately stop the current game and return to the boot menu
 func _on_boot_screen_button_pressed():
-	MusicService._stop()
+	MusicService.stop()
 	var result := get_tree().change_scene_to_file("res://boot/boot_menu.tscn")
 	if result != OK:
 		push_error("Could not load boot menu: %s" % result)

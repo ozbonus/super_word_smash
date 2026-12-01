@@ -42,7 +42,7 @@ text = "_stop_game_play_music()"
 [node name="StopButton" type="Button" parent="CenterContainer/GridContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "_stop()"
+text = "stop()"
 
 [node name="GameStateTitleButton" type="Button" parent="CenterContainer/GridContainer"]
 unique_name_in_owner = true
