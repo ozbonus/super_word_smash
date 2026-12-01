@@ -133,6 +133,9 @@ func handle_success() -> void:
 
 func _perfect_game() -> void:
 	perfect_clear.emit()
+	GameRecordService.end_date_time = Time.get_datetime_string_from_system()
+	GameRecordService.finished = true
+	GameRecordService.write()
 	SoundEffectsService.play_success()
 	Engine.time_scale = SUCCESS_TIME_SCALE
 	await _dramatic_pause()
@@ -140,9 +143,6 @@ func _perfect_game() -> void:
 	await _transition_out()
 	Engine.time_scale = 1.0
 	game_over_message.visible = false
-	GameRecordService.end_date_time = Time.get_datetime_string_from_system()
-	GameRecordService.finished = true
-	GameRecordService.write()
 	_load_score_screen()
 	await _transition_in()
 
