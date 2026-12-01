@@ -15,7 +15,7 @@ signal restart
 @onready var toggle_goal_collision_switch: CheckButton = %ToggleGoalCollisionSwitch
 
 func _ready():
-	GameStateService.game_state.connect(_reset)
+	GameStateService.game_state.connect(_on_game_state_change)
 	_create_player_count_buttons()
 
 
@@ -81,6 +81,12 @@ func _on_toggle_gui_button_toggled(toggled_on: bool):
 			if DebugService.active:
 				boot_screen_button.visible = toggled_on
 				toggle_goal_collision_switch.visible = toggled_on
+
+
+func _on_game_state_change(game_state: Constants.GameState):
+	match game_state:
+		_:
+			_reset()
 
 
 func _reset() -> void:
