@@ -77,6 +77,7 @@ func _on_toggle_gui_button_toggled(toggled_on: bool):
 				boot_screen_button.visible = toggled_on
 
 
+## Whenever the game state changes, regard from or to what value, reset the GUI.
 func _on_game_state_change(game_state: Constants.GameState):
 	match game_state:
 		_:
