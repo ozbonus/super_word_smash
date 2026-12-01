@@ -101,8 +101,6 @@ func _on_next_level_button_pressed():
 
 ## Signal the game manager to end the current game and return to the title.
 func _on_title_screen_button_pressed():
-	GameRecordService.finished = false
-	GameRecordService.write()
 	restart.emit()
 
 

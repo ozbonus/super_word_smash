@@ -112,6 +112,13 @@ func next_level():
 
 
 func play_again():
+	match GameStateService.current_state:
+		Constants.GameState.PLAYING, Constants.GameState.SUCCESS:
+			GameRecordService.end_date_time = Time.get_datetime_string_from_system()
+			GameRecordService.finished = false
+			GameRecordService.write()
+		_:
+			pass
 	current_level_index = 0
 	await _transition_out()
 	_load_title_screen()
