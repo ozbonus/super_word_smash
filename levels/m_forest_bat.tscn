@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3 uid="uid://dpf228yu27y4x"]
+
+[ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="1_eujm3"]
+[ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="2_dvoww"]
+[ext_resource type="PackedScene" uid="uid://dnfj1y0e2b2uv" path="res://components/level_base_layers/forest_level.tscn" id="3_o8a1e"]
+[ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="4_dvoww"]
+[ext_resource type="PackedScene" uid="uid://b5ctgr7r3bnty" path="res://components/balls/bat.tscn" id="5_o8a1e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nkj38"]
+resource_local_to_scene = true
+size = Vector2(107, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88ggi"]
+resource_local_to_scene = true
+size = Vector2(90, 64)
+
+[node name="MForest" type="Node2D"]
+script = ExtResource("1_eujm3")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray(0, 0, 6, 0, 8, 0, 1, 0, 7, 0, 151, 0, 0, 0, 8, 0, 8, 0, 1, 0, 20, 0, 151, 0, 0, 0, 13, 0, 7, 0, 1, 0, 25, 0, 30, 0, 0, 0, 13, 0, 9, 0, 1, 0, 28, 0, 61, 0, 0, 0, 13, 0, 10, 0, 1, 0, 28, 0, 61, 0, 0, 0)
+tile_set = ExtResource("2_dvoww")
+
+[node name="ForestLevel" parent="." instance=ExtResource("3_o8a1e")]
+
+[node name="Focus" type="Node2D" parent="."]
+position = Vector2(341, 173)
+rotation = -1.5707964
+
+[node name="Goal" parent="." instance=ExtResource("4_dvoww")]
+position = Vector2(325, 299)
+goal_type = 1
+word = "bat"
+
+[node name="CollisionShape2D" parent="Goal/Area2D" index="0"]
+position = Vector2(3.5, 0)
+shape = SubResource("RectangleShape2D_nkj38")
+
+[node name="Particles" parent="Goal" index="1"]
+amount = 72
+emission_rect_extents = Vector2(36, 18)
+
+[node name="RichTextLabel" parent="Goal/Control" index="0"]
+text = "bat"
+
+[node name="Goal2" parent="." instance=ExtResource("4_dvoww")]
+position = Vector2(529, 301)
+goal_type = 2
+word = "bear"
+
+[node name="CollisionShape2D" parent="Goal2/Area2D" index="0"]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_88ggi")
+
+[node name="Particles" parent="Goal2" index="1"]
+amount = 96
+emission_rect_extents = Vector2(48, 18)
+
+[node name="RichTextLabel" parent="Goal2/Control" index="0"]
+text = "bear"
+
+[node name="Bat" parent="." instance=ExtResource("5_o8a1e")]
+position = Vector2(114, 312)
+
+[node name="Focus2" type="Node2D" parent="."]
+position = Vector2(319, 135)
+rotation = -1.5707964
+
+[editable path="Goal"]
+[editable path="Goal2"]

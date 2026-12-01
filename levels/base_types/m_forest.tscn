@@ -20,3 +20,7 @@ rotation = -1.5707964
 
 [node name="Apple" parent="." instance=ExtResource("3_c7pfv")]
 position = Vector2(113, 274)
+
+[node name="Focus2" type="Node2D" parent="."]
+position = Vector2(319, 135)
+rotation = -1.5707964

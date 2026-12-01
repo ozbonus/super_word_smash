@@ -3908,7 +3908,6 @@ texture_region_size = Vector2i(32, 32)
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-256, 180, -216, 180, -212, 220, -104, 220, -104, 184, -76, 180, -72, 148, 256, 148, 256, -224, -64, -224, -68, -196, -256, -196)
 16:15/size_in_atlas = Vector2i(9, 5)
 16:15/0 = 0
-16:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-144, 80, 144, 80, 144, -40, -144, -40)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nxcyk"]
 texture = ExtResource("3_ino63")

@@ -33,6 +33,10 @@ tile_set = ExtResource("2_bjd6g")
 tile_map_data = PackedByteArray("AAAAAAAABgAaABAAAAADAAAABgAaABAAAAAGAAAABgAaABAAAAAJAAAABgAaABAAAAAMAAAABgAaABAAAAAPAAAABgAaABAAAAASAAAABgAaABAAAAAVAAAABgAaABAAAAACAAUABgAYACUAAAACAAYABgAYACYAAAACAAcABgAYACcAAAADAAYABgAZACYAAAADAAcABgAZACcAAAAEAAYABgAaACYAAAAEAAcABgAaACcAAAAFAAUABgAbACUAAAAFAAYABgAbACYAAAAFAAcABgAbACcAAAA=")
 tile_set = ExtResource("2_bjd6g")
 
+[node name="Focus" type="Node2D" parent="Decorations2"]
+position = Vector2(319, 135)
+rotation = -1.5707964
+
 [node name="Barriers" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAAMAAsABgAUAHkAAAALAAsABgARAHkAAAAKAAsABgARAHkAAAAJAAsABgARAHkAAAAIAAsABgATAHkAAAA=")
 tile_set = ExtResource("2_bjd6g")

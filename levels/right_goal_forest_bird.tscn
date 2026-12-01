@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=4 uid="uid://bbmrenoe5xw1v"]
+
+[ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="1_ghkxf"]
+[ext_resource type="PackedScene" uid="uid://cmqclu0oeqmpq" path="res://components/level_base_layers/camping_grass.tscn" id="2_qo3xw"]
+[ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="3_lg08v"]
+[ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="4_msvkt"]
+[ext_resource type="PackedScene" uid="uid://cxdwk6iquuauk" path="res://components/balls/bird.tscn" id="5_vk6ya"]
+
+[node name="RightGoalForest" type="Node2D"]
+script = ExtResource("1_ghkxf")
+
+[node name="CampingGrass" parent="." instance=ExtResource("2_qo3xw")]
+
+[node name="TopDecorations" type="TileMapLayer" parent="."]
+z_index = 99
+position = Vector2(51, 210)
+tile_map_data = PackedByteArray("AAAIAPz/AQAWACUAAAAQAPz/AQAYACUAAAADAAMAAQAWACgAAAAFAAMAAQAWACYAAAAJAAMAAQAWACgAAAAMAAMAAQAXACUAAAANAAMAAQAWACYAAAAOAAMAAQAXACUAAAD7/wMAAQAWACcAAAD8/wMAAQAWACcAAAD9/wMAAQAXACYAAAD+/wMAAQAXACcAAAABAAMAAQAWACUAAAANAPz/AQAWACgAAAA=")
+tile_set = ExtResource("3_lg08v")
+
+[node name="BaseLayerDecorations" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAGAAIAAQAXACYAAAAPAAQAAQAWAAEAAAAPAAUAAQAWAAIAAAAPAAYAAQAWAAIAAAAPAAcAAQAWAAIAAAAPAAgAAQAWAAQAAAAQAAQAAQAYAAEAAAAQAAUAAQAYAAMAAAAQAAYAAQAYAAMAAAAQAAcAAQAYAAMAAAAQAAgAAQAYAAQAAAARAAQAAQAYAAEAAAARAAUAAQAXAAMAAAARAAYAAQAYAAIAAAARAAcAAQAYAAMAAAARAAgAAQAYAAQAAAASAAQAAQAZAAEAAAASAAUAAQAZAAMAAAASAAYAAQAZAAIAAAASAAcAAQAZAAIAAAASAAgAAQAZAAQAAAA=")
+tile_set = ExtResource("3_lg08v")
+
+[node name="RockGuides" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAAMAAQAUACYAAAACAAMAAQAVACUAAAADAAMAAQATACYAAAAEAAMAAQAUACYAAAAFAAMAAQATACcAAAAGAAMAAQATACYAAAAHAAMAAQAVACUAAAAIAAMAAQAVACYAAAAJAAMAAQAUACcAAAAKAAMAAQAUACUAAAALAAMAAQATACcAAAAMAAMAAQAVACUAAAANAAMAAQATACYAAAAOAAMAAQATACcAAAAPAAMAAQAVACcAAAAQAAMAAQAVACUAAAD7/wkAAQATACUAAAABAAkAAQATACYAAAACAAkAAQATACUAAAADAAkAAQAUACcAAAAEAAkAAQAUACYAAAAFAAkAAQATACUAAAAGAAkAAQAVACYAAAAHAAkAAQATACYAAAAIAAkAAQATACcAAAAJAAkAAQAVACcAAAAKAAkAAQAUACcAAAALAAkAAQAVACcAAAAMAAkAAQAUACcAAAANAAkAAQATACUAAAAOAAkAAQATACUAAAAPAAkAAQATACcAAAAQAAkAAQATACUAAAARAAMAAQATACUAAAARAAkAAQATACYAAAASAAMAAQATACcAAAASAAkAAQATACcAAAATAAMAAQAVACYAAAATAAkAAQATACcAAAAUAAMAAQAUACcAAAAUAAkAAQAVACcAAAAVAAMAAQAUACUAAAAVAAkAAQAVACcAAAABAAQAAQAUACYAAAABAAUAAQAVACUAAAABAAYAAQAUACcAAAABAAcAAQAVACYAAAABAAgAAQAVACcAAAAWAAMAAQAUACUAAAAWAAkAAQAVACUAAAA=")
+tile_set = ExtResource("3_lg08v")
+
+[node name="Trees" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAKAP//AQALAJcAAAASAP//AQALAJcAAAACAP//AQALAJcAAAANAA0AAQALAJcAAAAVAA0AAQALAJcAAAAFAA0AAQALAJcAAAD9/w0AAQALAJcAAAAaAP//AQALAJcAAAD6////AQALAJcAAAAUAA0AAQAHAJcAAAD//wMAAQAHAJcAABD+/wYAAQAHAJcAABD//wkAAQAHAJcAABAAAAcAAQAHAJcAABA=")
+tile_set = ExtResource("3_lg08v")
+
+[node name="Goal" parent="." instance=ExtResource("4_msvkt")]
+position = Vector2(541, 209)
+rotation = 1.5707964
+goal_type = 1
+word = "bird"
+
+[node name="Focus" type="Node2D" parent="."]
+position = Vector2(541, 213)
+
+[node name="Bird" parent="." instance=ExtResource("5_vk6ya")]
+position = Vector2(129, 208)
