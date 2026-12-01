@@ -85,6 +85,7 @@ func _on_game_state_change(game_state: Constants.GameState):
 			_reset()
 
 
+## Sets the visibility of all GUI elements to `false`, aside from the toggle.
 func _reset() -> void:
 	toggle_gui_button.set_pressed_no_signal(false)
 	player_count_buttons.visible = false
@@ -100,10 +101,14 @@ func _on_next_level_button_pressed():
 
 ## Signal the game manager to end the current game and return to the title.
 func _on_title_screen_button_pressed():
+	GameRecordService.finished = false
+	GameRecordService.write()
 	restart.emit()
 
 
-## Immediately stop the current game and return to the boot menu
+## Immediately stop the current game and return to the boot menu. Note that this
+## will not write to the game record, because returning to the boot menu should
+## never be done in the middle of an actual game.
 func _on_boot_screen_button_pressed():
 	MusicService.stop()
 	var result := get_tree().change_scene_to_file("res://boot/boot_menu.tscn")

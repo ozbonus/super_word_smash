@@ -76,6 +76,11 @@ func _start_new_game(player_count: int) -> void:
 	counting_down.emit()
 	await _transition_in()
 	await count_down_message.play()
+	GameRecordService.debug = DebugService.active
+	GameRecordService.player_count = player_count
+	GameRecordService.start_date_time = Time.get_datetime_string_from_system()
+	GameRecordService.flavor_id = FlavorService.game_flavor.id
+	GameRecordService.flavor_display_name = FlavorService.game_flavor.display_name
 	word_smashing.emit()
 
 
@@ -135,6 +140,9 @@ func _perfect_game() -> void:
 	await _transition_out()
 	Engine.time_scale = 1.0
 	game_over_message.visible = false
+	GameRecordService.end_date_time = Time.get_datetime_string_from_system()
+	GameRecordService.finished = true
+	GameRecordService.write()
 	_load_score_screen()
 	await _transition_in()
 
