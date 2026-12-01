@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=4 uid="uid://cfdmvp64a6mux"]
+[gd_scene load_steps=6 format=4 uid="uid://cfdmvp64a6mux"]
 
 [ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="1_va5mq"]
 [ext_resource type="PackedScene" uid="uid://cmqclu0oeqmpq" path="res://components/level_base_layers/camping_grass.tscn" id="2_c1v7p"]
 [ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="3_faxjh"]
 [ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="4_ejau1"]
+[ext_resource type="PackedScene" uid="uid://b11434hpycut" path="res://components/balls/apple.tscn" id="5_c1v7p"]
 
 [node name="RightGoalForest" type="Node2D"]
 script = ExtResource("1_va5mq")
@@ -36,3 +37,6 @@ word = "goal"
 
 [node name="Focus" type="Node2D" parent="."]
 position = Vector2(544, 210)
+
+[node name="Apple" parent="." instance=ExtResource("5_c1v7p")]
+position = Vector2(187, 203)

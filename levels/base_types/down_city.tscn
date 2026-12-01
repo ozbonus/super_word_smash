@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dncrm33bnkn7h"]
+
+[ext_resource type="PackedScene" uid="uid://lqykvxod20gh" path="res://components/level_base_layers/city_street.tscn" id="1_ruqfk"]
+
+[node name="DownCity" type="Node2D"]
+
+[node name="CityStreet" parent="." instance=ExtResource("1_ruqfk")]
+
+[node name="Focus" type="Node2D" parent="."]
+position = Vector2(90.20201, 336.29642)

@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=4 uid="uid://brc7n0js3uvsl"]
+[gd_scene load_steps=7 format=4 uid="uid://brc7n0js3uvsl"]
 
 [ext_resource type="PackedScene" uid="uid://cmqclu0oeqmpq" path="res://components/level_base_layers/camping_grass.tscn" id="1_uv7n8"]
 [ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="2_p6ydi"]
 [ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="3_yc7ja"]
 [ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="4_6gn83"]
+[ext_resource type="PackedScene" uid="uid://b11434hpycut" path="res://components/balls/apple.tscn" id="5_6gn83"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bh3rr"]
 resource_local_to_scene = true
@@ -52,5 +53,8 @@ text = "goal"
 [node name="Focus" type="Node2D" parent="."]
 position = Vector2(270, 144)
 rotation = -1.5707964
+
+[node name="Apple" parent="." instance=ExtResource("5_6gn83")]
+position = Vector2(351, 208)
 
 [editable path="Goal"]

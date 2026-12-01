@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c4aunntwrgfth"]
+[gd_scene load_steps=4 format=3 uid="uid://c4aunntwrgfth"]
 
 [ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="1_pg0ra"]
 [ext_resource type="PackedScene" uid="uid://dnfj1y0e2b2uv" path="res://components/level_base_layers/forest_level.tscn" id="2_ykbno"]
+[ext_resource type="PackedScene" uid="uid://b11434hpycut" path="res://components/balls/apple.tscn" id="3_c7pfv"]
 
 [node name="MForest" type="Node2D"]
 
@@ -14,3 +15,6 @@ tile_set = ExtResource("1_pg0ra")
 [node name="Focus" type="Node2D" parent="."]
 position = Vector2(341, 173)
 rotation = -1.5707964
+
+[node name="Apple" parent="." instance=ExtResource("3_c7pfv")]
+position = Vector2(113, 274)
