@@ -69,12 +69,10 @@ func _on_toggle_gui_button_toggled(toggled_on: bool):
 				boot_screen_button.visible = toggled_on
 		Constants.GameState.PERFECT:
 			title_screen_button.visible = toggled_on
-			next_level_button.visible = toggled_on
 			if DebugService.active:
 				boot_screen_button.visible = toggled_on
 		Constants.GameState.FINISHED:
 			title_screen_button.visible = toggled_on
-			next_level_button.visible = toggled_on
 			if DebugService.active:
 				boot_screen_button.visible = toggled_on
 
