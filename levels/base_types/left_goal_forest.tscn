@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=4 uid="uid://brc7n0js3uvsl"]
+
+[ext_resource type="PackedScene" uid="uid://cmqclu0oeqmpq" path="res://components/level_base_layers/camping_grass.tscn" id="1_uv7n8"]
+[ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="2_p6ydi"]
+[ext_resource type="TileSet" uid="uid://b1aj11yqv45ok" path="res://components/tile_maps/camping.tres" id="3_yc7ja"]
+[ext_resource type="PackedScene" uid="uid://bkln4hex2ine1" path="res://components/goal.tscn" id="4_6gn83"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh3rr"]
+resource_local_to_scene = true
+size = Vector2(94, 64)
+
+[node name="LeftGoalForest" type="Node2D"]
+script = ExtResource("2_p6ydi")
+
+[node name="CampingGrass" parent="." instance=ExtResource("1_uv7n8")]
+
+[node name="TopDecorations" type="TileMapLayer" parent="."]
+z_index = 99
+position = Vector2(51, 210)
+tile_map_data = PackedByteArray("AAAIAPz/AQAWACUAAAAQAPz/AQAYACUAAAADAAMAAQAWACgAAAAFAAMAAQAWACYAAAAJAAMAAQAWACgAAAAMAAMAAQAXACUAAAANAAMAAQAWACYAAAAOAAMAAQAXACUAAAD7/wMAAQAWACcAAAD8/wMAAQAWACcAAAD9/wMAAQAXACYAAAD+/wMAAQAXACcAAAABAAMAAQAWACUAAAANAPz/AQAWACgAAAA=")
+tile_set = ExtResource("3_yc7ja")
+
+[node name="BaseLayerDecorations" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAGAAIAAQAXACYAAAABAAUAAQAYAAMAAAACAAUAAQAXAAMAAAACAAYAAQAYAAIAAAABAAYAAQAYAAMAAAAAAAYAAQAWAAIAAAAAAAUAAQAWAAIAAAAAAAQAAQAWAAEAAAABAAQAAQAYAAEAAAACAAQAAQAYAAEAAAACAAcAAQAYAAMAAAABAAcAAQAYAAMAAAAAAAcAAQAWAAIAAAACAAgAAQAYAAQAAAABAAgAAQAYAAQAAAAAAAgAAQAWAAQAAAADAAcAAQAZAAIAAAADAAgAAQAZAAQAAAADAAYAAQAZAAIAAAADAAUAAQAZAAMAAAADAAQAAQAZAAEAAAA=")
+tile_set = ExtResource("3_yc7ja")
+
+[node name="RockGuides" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD8/wMAAQATACcAAAD9/wMAAQAVACYAAAD+/wMAAQAUACcAAAD//wMAAQAUACUAAAAAAAMAAQAUACUAAAABAAMAAQAUACYAAAACAAMAAQAVACUAAAADAAMAAQATACYAAAAEAAMAAQAUACYAAAAFAAMAAQATACcAAAAGAAMAAQATACYAAAAHAAMAAQAVACUAAAAIAAMAAQAVACYAAAAJAAMAAQAUACcAAAAKAAMAAQAUACUAAAALAAMAAQATACcAAAAMAAMAAQAVACUAAAANAAMAAQATACYAAAAOAAMAAQATACcAAAAPAAMAAQAVACcAAAAQAAMAAQAVACUAAAD7/wkAAQATACUAAAD8/wkAAQATACcAAAD9/wkAAQATACcAAAD+/wkAAQAVACcAAAD//wkAAQAVACcAAAAAAAkAAQAVACUAAAABAAkAAQATACYAAAACAAkAAQATACUAAAADAAkAAQAUACcAAAAEAAkAAQAUACYAAAAFAAkAAQATACUAAAAGAAkAAQAVACYAAAAHAAkAAQATACYAAAAIAAkAAQATACcAAAAJAAkAAQAVACcAAAAKAAkAAQAUACcAAAALAAkAAQAVACcAAAAMAAkAAQAUACcAAAANAAkAAQATACUAAAAOAAkAAQATACUAAAAPAAkAAQATACcAAAAQAAkAAQATACUAAAARAAMAAQATACUAAAARAAQAAQAUACYAAAARAAUAAQAVACUAAAARAAYAAQAUACcAAAARAAcAAQAVACYAAAARAAgAAQAVACcAAAARAAkAAQATACYAAAA=")
+tile_set = ExtResource("3_yc7ja")
+
+[node name="Trees" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAKAP//AQALAJcAAAASAP//AQALAJcAAAACAP//AQALAJcAAAANAA0AAQALAJcAAAAVAA0AAQALAJcAAAAFAA0AAQALAJcAAAD9/w0AAQALAJcAAAAaAP//AQALAJcAAAD6////AQALAJcAAAATAAMAAQAHAJcAAAASAAgAAQAHAJcAAAAUAA0AAQAHAJcAAAAUAAkAAQAHAJcAAAA=")
+tile_set = ExtResource("3_yc7ja")
+
+[node name="Goal" parent="." instance=ExtResource("4_6gn83")]
+position = Vector2(63, 209)
+rotation = -1.5707964
+goal_type = 1
+word = "goal"
+
+[node name="CollisionShape2D" parent="Goal/Area2D" index="0"]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_bh3rr")
+
+[node name="Particles" parent="Goal" index="1"]
+amount = 96
+emission_rect_extents = Vector2(48, 18)
+
+[node name="RichTextLabel" parent="Goal/Control" index="0"]
+text = "goal"
+
+[node name="Focus" type="Node2D" parent="."]
+position = Vector2(270, 144)
+rotation = -1.5707964
+
+[editable path="Goal"]
