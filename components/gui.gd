@@ -40,6 +40,8 @@ func _on_player_count_button_pressed(player_count: int) -> void:
 
 
 func _on_toggle_gui_button_toggled(toggled_on: bool):
+	toggle_gui_button.release_focus()
+
 	if !toggled_on:
 		_reset()
 
