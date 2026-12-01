@@ -111,6 +111,10 @@ func next_level():
 		_perfect_game()
 
 
+## Return the main menu and prepare for another play through. If this method is
+## called when the game state is either `PLAYING` or `ACTIVE`, then that
+## signifies # a game that was ended prematurely and pertinent data is recorded
+## regarding the unfinished game.
 func play_again():
 	match GameStateService.current_state:
 		Constants.GameState.PLAYING, Constants.GameState.SUCCESS:
