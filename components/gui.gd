@@ -17,6 +17,8 @@ func _ready():
 	_create_player_count_buttons()
 
 
+## Populate a list of buttons to start the game with a certain number of
+## players.
 func _create_player_count_buttons() -> void:
 	for count in range(1, 11):
 		var button := Button.new()
@@ -39,6 +41,7 @@ func _on_player_count_button_pressed(player_count: int) -> void:
 	print_debug("Emit start new game with %s player(s)." % player_count)
 
 
+## Show or hide GUI elements that operators use to control game states.
 func _on_toggle_gui_button_toggled(toggled_on: bool):
 	toggle_gui_button.release_focus()
 
