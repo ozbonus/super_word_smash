@@ -71,6 +71,11 @@ func _load_title_screen() -> void:
 
 
 func _start_new_game(player_count: int) -> void:
+	GameRecordService.debug = DebugService.active
+	GameRecordService.player_count = player_count
+	GameRecordService.start_date_time = Time.get_datetime_string_from_system()
+	GameRecordService.flavor_id = FlavorService.game_flavor.id
+	GameRecordService.flavor_display_name = FlavorService.game_flavor.display_name
 	await _transition_out()
 	await _load_level(0)
 	counting_down.emit()
@@ -106,7 +111,18 @@ func next_level():
 		_perfect_game()
 
 
+## Return the main menu and prepare for another play through. If this method is
+## called when the game state is either `PLAYING` or `ACTIVE`, then that
+## signifies # a game that was ended prematurely and pertinent data is recorded
+## regarding the unfinished game.
 func play_again():
+	match GameStateService.current_state:
+		Constants.GameState.PLAYING, Constants.GameState.SUCCESS:
+			GameRecordService.end_date_time = Time.get_datetime_string_from_system()
+			GameRecordService.finished = false
+			GameRecordService.write()
+		_:
+			pass
 	current_level_index = 0
 	await _transition_out()
 	_load_title_screen()
@@ -128,6 +144,9 @@ func handle_success() -> void:
 
 func _perfect_game() -> void:
 	perfect_clear.emit()
+	GameRecordService.end_date_time = Time.get_datetime_string_from_system()
+	GameRecordService.finished = true
+	GameRecordService.write()
 	SoundEffectsService.play_success()
 	Engine.time_scale = SUCCESS_TIME_SCALE
 	await _dramatic_pause()
