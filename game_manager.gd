@@ -20,11 +20,13 @@ const TRANSITION_PROGRESS_MAX := 6.0
 @export_range(0.1, 5.0, 0.1, "suffix:seconds") var dramatic_pause_duration: float = 1.0
 
 @onready var level: Node2D = $Level
+@onready var gui: GUI = %GUI
 @onready var transition_screen: ColorRect = $CanvasLayer/TransitionScreen
 @onready var count_down_message: CanvasLayer = $CountDownMessage
 @onready var game_over_message: GameOverMessage = $CanvasLayer/GameOverMessage
 # Delay looking up the flavor until when the game manager is ready.
 @onready var flavor: GameFlavor = FlavorService.game_flavor
+@onready var debug_mode: bool = DebugService.active
 
 var levels: Array[PackedScene]
 var current_level_index: int = 0
@@ -49,6 +51,9 @@ func _ready():
 		levels = flavor.tutorial_levels + flavor.main_levels + flavor.coda_levels
 
 	_load_title_screen()
+	gui.start_new_game.connect(_start_new_game)
+	gui.next_level.connect(handle_success)
+	gui.restart.connect(play_again)
 
 
 ## Clear the currently loaded title, gameplay level, or score screen.
@@ -62,12 +67,10 @@ func _load_title_screen() -> void:
 	await _clear_current_level()
 	current_level_instance = flavor.title_screen.instantiate()
 	level.add_child(current_level_instance)
-	var title_screen_instance := current_level_instance as TitleScreen
-	title_screen_instance.start_new_game.connect(_start_new_game)
 	showing_title.emit()
 
 
-func _start_new_game() -> void:
+func _start_new_game(player_count: int) -> void:
 	await _transition_out()
 	await _load_level(0)
 	counting_down.emit()
@@ -86,6 +89,7 @@ func _load_score_screen() -> void:
 
 
 func _load_level(index: int):
+
 	await _clear_current_level()
 	current_level_instance = levels[index].instantiate()
 	level.add_child(current_level_instance)

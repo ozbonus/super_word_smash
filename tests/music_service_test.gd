@@ -45,7 +45,7 @@ func _on_stop_game_play_music_button_pressed():
 
 
 func _on_stop_button_pressed():
-	MusicService._stop()
+	MusicService.stop()
 
 
 func _on_game_state_title_button_pressed():

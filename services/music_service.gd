@@ -48,7 +48,7 @@ func _stop_game_play_music() -> void:
 
 
 ## Stop all track immediately.
-func _stop() -> void:
+func stop() -> void:
 	if title_music.playing:
 		title_music.stop()
 	if game_play_music.playing:
