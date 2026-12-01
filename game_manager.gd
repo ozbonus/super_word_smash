@@ -71,16 +71,16 @@ func _load_title_screen() -> void:
 
 
 func _start_new_game(player_count: int) -> void:
-	await _transition_out()
-	await _load_level(0)
-	counting_down.emit()
-	await _transition_in()
-	await count_down_message.play()
 	GameRecordService.debug = DebugService.active
 	GameRecordService.player_count = player_count
 	GameRecordService.start_date_time = Time.get_datetime_string_from_system()
 	GameRecordService.flavor_id = FlavorService.game_flavor.id
 	GameRecordService.flavor_display_name = FlavorService.game_flavor.display_name
+	await _transition_out()
+	await _load_level(0)
+	counting_down.emit()
+	await _transition_in()
+	await count_down_message.play()
 	word_smashing.emit()
 
 
