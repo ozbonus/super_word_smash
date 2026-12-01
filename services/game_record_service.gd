@@ -4,11 +4,11 @@
 ## row:
 ##
 ## - The game manager sets debug, player_count, start_date_time, flavor_id, and
-##   flavor_display_name when play begins after the count down.
+##   flavor_display_name when a new game starts.
 ## - The game manager sets end_date_time and finished = true, then writes, when
 ##   the last level is cleared.
-## - The GUI sets finished = false, then writes, when the operator returns to
-##   the title screen.
+## - The game manager sets end_date_time and finished = false, then writes, when
+##   a game is abandoned during play or the success transition.
 ##
 ## The following data are recorded:
 ##
@@ -25,6 +25,8 @@
 ## - GameRecordService.write : Append the current record to the CSV file,
 ##   creating the file with a header row if it does not exist, then reset the
 ##   record to its default values.
+## - GameRecordService.export : Copy the CSV file to Downloads.
+## - GameRecordService.delete : Delete the CSV file from app storage.
 extends Node
 
 # These constants are for default values. If they appear in the log, then
@@ -102,7 +104,7 @@ func _clear() -> void:
 
 
 ## Export the existing record of games as CSV file to user-accessible storage.
-## The file will be named following the pattern `YYYY-MM-DDTHH:MM:SS.csv` where
+## The file will be named following the pattern `YYYY-MM-DDTHH-MM-SS.csv` where
 ## the current date time as of the function call is used.
 func export() -> Error:
 	if not FileAccess.file_exists(PATH):
@@ -126,4 +128,16 @@ func export() -> Error:
 		push_error("Export to %s failed: %s" % [destination, result])
 	else:
 		print("Game record exported to %s" % destination)
+	return result
+
+
+## Delete the stored record without affecting exported copies or in-memory data.
+func delete() -> Error:
+	if not FileAccess.file_exists(PATH):
+		push_error("No game record exists to delete.")
+		return ERR_FILE_NOT_FOUND
+
+	var result := DirAccess.remove_absolute(PATH)
+	if result != OK:
+		push_error("Failed to delete game record %s: %s" % [PATH, result])
 	return result
