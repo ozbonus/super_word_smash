@@ -70,23 +70,24 @@ func write() -> void:
 	var file = FileAccess.open(PATH, mode)
 	if file == null:
 		push_error("Failed to open CSV file: %s" % str(FileAccess.get_open_error()))
-	if mode == FileAccess.WRITE:
-		file.store_csv_line(HEADERS)
-	file.seek_end()
-	var written: bool = file.store_csv_line([
-		str(debug),
-		player_count,
-		start_date_time,
-		end_date_time,
-		str(finished),
-		flavor_id,
-		flavor_display_name,
-	])
-	if not written:
-		push_error("Failed to append row to CSV file %s: %s" % [PATH, file.get_error()])
 	else:
-		_clear()
-	file.close()
+		if mode == FileAccess.WRITE:
+			file.store_csv_line(HEADERS)
+		file.seek_end()
+		var written: bool = file.store_csv_line([
+			str(debug),
+			player_count,
+			start_date_time,
+			end_date_time,
+			str(finished),
+			flavor_id,
+			flavor_display_name,
+		])
+		if not written:
+			push_error("Failed to append row to CSV file %s: %s" % [PATH, file.get_error()])
+		else:
+			_clear()
+		file.close()
 
 
 ## Reset all record variables to their default values.
