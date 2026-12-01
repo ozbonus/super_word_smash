@@ -32,3 +32,7 @@ func _on_start_button_pressed() -> void:
 	var result := get_tree().change_scene_to_file("res://GameManager.tscn")
 	if result != OK:
 		push_error("Could not load game manager: %s" % result)
+
+
+func _on_export_log_button_pressed():
+	GameRecordService.export()

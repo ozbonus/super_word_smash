@@ -99,3 +99,31 @@ func _clear() -> void:
 	finished = FINISHED
 	flavor_id = FLAVOR_ID
 	flavor_display_name = FLAVOR_DISPLAY_NAME
+
+
+## Export the existing record of games as CSV file to user-accessible storage.
+## The file will be named following the pattern `YYYY-MM-DDTHH:MM:SS.csv` where
+## the current date time as of the function call is used.
+func export() -> Error:
+	if not FileAccess.file_exists(PATH):
+		push_error("No game record exists to export.")
+		return ERR_FILE_NOT_FOUND
+
+	var downloads := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS, true)
+	if downloads.is_empty():
+		push_error("Downloads folder is unavailable.")
+		return ERR_UNAVAILABLE
+
+	var timestamp := Time.get_datetime_string_from_system().replace(":", "-")
+	var destination := downloads.path_join("%s.csv" % timestamp)
+
+	if FileAccess.file_exists(destination):
+		push_error("Export already exists: %s" % destination)
+		return ERR_ALREADY_EXISTS
+
+	var result := DirAccess.copy_absolute(PATH, destination)
+	if result != OK:
+		push_error("Export to %s failed: %s" % [destination, result])
+	else:
+		print("Game record exported to %s" % destination)
+	return result
