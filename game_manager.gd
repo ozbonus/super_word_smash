@@ -52,6 +52,8 @@ func _ready():
 
 	_load_title_screen()
 	gui.start_new_game.connect(_start_new_game)
+	gui.next_level.connect(handle_success)
+	gui.restart.connect(play_again)
 
 
 ## Clear the currently loaded title, gameplay level, or score screen.

@@ -26,6 +26,8 @@ func _create_player_count_buttons() -> void:
 		button.custom_minimum_size = Vector2(50, 50)
 		button.pressed.connect(_on_player_count_button_pressed.bind(count))
 		player_count_buttons.add_child(button)
+	next_level_button.pressed.connect(_on_next_level_button_pressed)
+	title_screen_button.pressed.connect(_on_title_screen_button_pressed)
 	_reset()
 
 
@@ -87,3 +89,11 @@ func _reset() -> void:
 	for child in operator_controls.get_children():
 		if child is CanvasItem:
 			child.visible = false
+	
+
+func _on_next_level_button_pressed():
+	next_level.emit()
+
+
+func _on_title_screen_button_pressed():
+	restart.emit()
