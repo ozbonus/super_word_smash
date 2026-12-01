@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhfkopwsybv6h"]
+
+[ext_resource type="PackedScene" uid="uid://bgw4wdon23q4u" path="res://components/gui.tscn" id="1_ly5ci"]
+[ext_resource type="Script" uid="uid://c7pyxb44piqa8" path="res://tests/test_gui.gd" id="1_sud25"]
+
+[node name="TestGui" type="Node"]
+script = ExtResource("1_sud25")
+
+[node name="GUI" parent="." instance=ExtResource("1_ly5ci")]

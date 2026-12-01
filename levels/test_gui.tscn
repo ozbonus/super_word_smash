@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3mp7ew3xn05t"]
+
+[ext_resource type="Script" uid="uid://b3ijcvtnqx40t" path="res://components/gui.gd" id="2_jnk7o"]
+
+[sub_resource type="GDScript" id="GDScript_21bqt"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass
+"
+
+[node name="TestGui" type="Node2D"]
+script = SubResource("GDScript_21bqt")
+
+[node name="GUI" type="CanvasLayer" parent="."]
+script = ExtResource("2_jnk7o")
+metadata/_custom_type_script = "uid://b3ijcvtnqx40t"
