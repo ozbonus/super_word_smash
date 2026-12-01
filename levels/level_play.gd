@@ -8,9 +8,6 @@ class_name GameLevel
 extends Node2D
 
 signal success ## Sent out when the ball enters the real goal and you win!
-signal restart ## Sent out when clicking the button to restart the game.
-
-@onready var operator_controls: OperatorControls = $OperatorControls
 
 
 func _ready():
@@ -28,13 +25,6 @@ func _ready():
                 if goal.goal_type == Goal.TYPE_REAL:
                     goal.real_goal_entered.connect(success.emit)
         
-        # Connect the operator controls (special buttons that appear in-game).
-        if operator_controls:
-            # These let you skip to the next level if something goes wrong
-            # (like the ball getting stuck), or restart the entire game from
-            # the beginning if needed.
-            operator_controls.next_level.connect(func(): success.emit())
-            operator_controls.restart.connect(func(): restart.emit())
 
 
 # This special function runs in the editor and checks if the level is set up

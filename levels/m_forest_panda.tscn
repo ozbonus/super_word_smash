@@ -8,11 +8,11 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wqtds"]
 resource_local_to_scene = true
-size = Vector2(107, 64)
+size = Vector2(119, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gx4f4"]
 resource_local_to_scene = true
-size = Vector2(90, 64)
+size = Vector2(101, 64)
 
 [node name="MForest" type="Node2D"]
 script = ExtResource("1_2y2pa")
@@ -23,17 +23,14 @@ tile_set = ExtResource("2_w0jde")
 
 [node name="ForestLevel" parent="." instance=ExtResource("3_wqtds")]
 
-[node name="Focus" type="Node2D" parent="."]
-position = Vector2(341, 173)
-rotation = -1.5707964
-
 [node name="Goal" parent="." instance=ExtResource("5_w0jde")]
-position = Vector2(522, 323)
+position = Vector2(528, 284)
+rotation = -1.5707964
 goal_type = 1
 word = "panda"
 
 [node name="CollisionShape2D" parent="Goal/Area2D" index="0"]
-position = Vector2(3.5, 0)
+position = Vector2(-0.5, 2)
 shape = SubResource("RectangleShape2D_wqtds")
 
 [node name="Particles" parent="Goal" index="1"]
@@ -44,12 +41,13 @@ emission_rect_extents = Vector2(60, 18)
 text = "panda"
 
 [node name="Goal2" parent="." instance=ExtResource("5_w0jde")]
-position = Vector2(112, 324)
+position = Vector2(115, 290)
+rotation = 1.5707964
 goal_type = 2
 word = "hippo"
 
 [node name="CollisionShape2D" parent="Goal2/Area2D" index="0"]
-position = Vector2(-1, 0)
+position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_gx4f4")
 
 [node name="Particles" parent="Goal2" index="1"]
@@ -62,8 +60,8 @@ text = "hippo"
 [node name="Panda" parent="." instance=ExtResource("4_w0jde")]
 position = Vector2(334, 313)
 
-[node name="Focus2" type="Node2D" parent="."]
-position = Vector2(319, 135)
+[node name="Focus" type="Node2D" parent="."]
+position = Vector2(532, 291)
 rotation = -1.5707964
 
 [editable path="Goal"]

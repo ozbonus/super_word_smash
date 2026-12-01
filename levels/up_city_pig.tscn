@@ -8,7 +8,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1v1fs"]
 resource_local_to_scene = true
-size = Vector2(107, 64)
+size = Vector2(63, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dg0jr"]
 resource_local_to_scene = true
@@ -28,13 +28,13 @@ tile_map_data = PackedByteArray("AAAAAAAABgAaABAAAAADAAAABgAaABAAAAAGAAAABgAaABA
 tile_set = ExtResource("3_1v1fs")
 
 [node name="Goal" parent="." instance=ExtResource("5_yk3hd")]
-position = Vector2(567, 95)
+position = Vector2(567, 84)
 rotation = -1.5707964
 goal_type = 1
 word = "pig"
 
 [node name="CollisionShape2D" parent="Goal/Area2D" index="0"]
-position = Vector2(3.5, 0)
+position = Vector2(-2, -6.556708e-08)
 shape = SubResource("RectangleShape2D_1v1fs")
 
 [node name="Particles" parent="Goal" index="1"]
@@ -81,7 +81,7 @@ tile_map_data = PackedByteArray("AAAMAAsABgAUAHkAAAALAAsABgARAHkAAAAKAAsABgARAHk
 tile_set = ExtResource("3_1v1fs")
 
 [node name="Focus" type="Node2D" parent="."]
-position = Vector2(319, 135)
+position = Vector2(570, 92)
 rotation = -1.5707964
 
 [editable path="Goal"]

@@ -67,7 +67,7 @@ text = "horse"
 position = Vector2(533, 146)
 
 [node name="Focus" type="Node2D" parent="."]
-position = Vector2(91.59497, 176.48761)
+position = Vector2(93, 164)
 
 [editable path="Goal"]
 [editable path="Goal2"]

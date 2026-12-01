@@ -81,7 +81,7 @@ tile_map_data = PackedByteArray("AAAMAAsABgAUAHkAAAALAAsABgARAHkAAAAKAAsABgARAHk
 tile_set = ExtResource("3_opscw")
 
 [node name="Focus" type="Node2D" parent="."]
-position = Vector2(319, 135)
+position = Vector2(78, 99)
 rotation = -1.5707964
 
 [editable path="Goal"]
