@@ -94,7 +94,9 @@ func _reset() -> void:
 			child.visible = false
 	
 
-## Signal the game manager to skip to the next level, if possible.
+## Signal the game manager to skip to the next level, if possible. In practice
+## this is done only in the unlikely event that the ball gets stuck on level
+## geometry and the operator needs that game to progress.
 func _on_next_level_button_pressed():
 	next_level.emit()
 
