@@ -55,8 +55,4 @@ func _get_configuration_warnings():
     if real_goals_count != 1:
         warnings.append("There must be exactly one real goal in this level.")
     
-    # Every level needs the operator controls for emergency situations.
-    if not operator_controls:
-        warnings.append("You need to add an instance of OperatorControls.")
-
     return warnings
