@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://5o1ter434n40"]
+[gd_scene load_steps=9 format=4 uid="uid://5o1ter434n40"]
 
 [ext_resource type="Script" uid="uid://d1hswg1nop14b" path="res://levels/level_play.gd" id="1_vmwqw"]
 [ext_resource type="PackedScene" uid="uid://buj8fpwvi3cfn" path="res://components/level_base_layers/city_asphalt.tscn" id="2_yk3hd"]
@@ -13,6 +13,9 @@ size = Vector2(63, 64)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dg0jr"]
 resource_local_to_scene = true
 size = Vector2(90, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pn0n5"]
+size = Vector2(744, 78)
 
 [node name="UpCity" type="Node2D"]
 script = ExtResource("1_vmwqw")
@@ -83,6 +86,12 @@ tile_set = ExtResource("3_1v1fs")
 [node name="Focus" type="Node2D" parent="."]
 position = Vector2(570, 92)
 rotation = -1.5707964
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(351, -6)
+shape = SubResource("RectangleShape2D_pn0n5")
 
 [editable path="Goal"]
 [editable path="Goal2"]
