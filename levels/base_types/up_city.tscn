@@ -45,6 +45,7 @@ tile_map_data = PackedByteArray("AAAMAAsABgAUAHkAAAALAAsABgARAHkAAAAKAAsABgARAHk
 tile_set = ExtResource("2_bjd6g")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-1, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(351, -6)
