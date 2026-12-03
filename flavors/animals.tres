@@ -11,16 +11,16 @@
 [ext_resource type="PackedScene" uid="uid://buebfla5sv4qy" path="res://levels/up_city_rat.tscn" id="8_tpe3w"]
 [ext_resource type="PackedScene" uid="uid://dfg3ti6dal5o0" path="res://levels/w_forest_hippo.tscn" id="9_0suh8"]
 [ext_resource type="PackedScene" uid="uid://hksy5xf87k4f" path="res://levels/w_forest_zebra.tscn" id="10_b7i8v"]
+[ext_resource type="PackedScene" uid="uid://dxik44lia8quf" path="res://levels/animals_title.tscn" id="12_2h5yr"]
 [ext_resource type="PackedScene" uid="uid://hadhxbqs7jku" path="res://levels/left_goal_forest_cat.tscn" id="13_lfcpp"]
 [ext_resource type="PackedScene" uid="uid://bbmrenoe5xw1v" path="res://levels/right_goal_forest_bird.tscn" id="14_yfdut"]
-[ext_resource type="PackedScene" uid="uid://cwmqdvpygwf8x" path="res://levels/title.tscn" id="16_fqwkq"]
 [ext_resource type="PackedScene" uid="uid://1s3juadaw5ps" path="res://levels/intro_3.tscn" id="19_baj0m"]
 
 [resource]
 script = ExtResource("1_trxkk")
 id = &"animals"
 display_name = "Animal Names"
-title_screen = ExtResource("16_fqwkq")
+title_screen = ExtResource("12_2h5yr")
 finished_screen = ExtResource("2_tpe3w")
 tutorial_levels = Array[PackedScene]([ExtResource("13_lfcpp"), ExtResource("14_yfdut"), ExtResource("19_baj0m")])
 main_levels = Array[PackedScene]([ExtResource("3_2h5yr"), ExtResource("4_2jams"), ExtResource("5_pjhtk"), ExtResource("6_b7ypk"), ExtResource("7_g52mt"), ExtResource("8_tpe3w"), ExtResource("9_0suh8"), ExtResource("10_b7i8v")])

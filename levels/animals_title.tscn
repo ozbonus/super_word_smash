@@ -1,23 +1,10 @@
-[gd_scene load_steps=17 format=3 uid="uid://dxik44lia8quf"]
+[gd_scene load_steps=9 format=3 uid="uid://dxik44lia8quf"]
 
 [ext_resource type="Script" uid="uid://pwej31m4i66s" path="res://levels/title.gd" id="1_yh3ol"]
 [ext_resource type="Texture2D" uid="uid://bslprcmpha6rm" path="res://art/ANIMAL.png" id="2_yh3ol"]
 [ext_resource type="Texture2D" uid="uid://dm8vhkh08sx15" path="res://art/WHAT'S.png" id="3_y8swy"]
 [ext_resource type="Texture2D" uid="uid://6vvyevpq01so" path="res://art/THAT.png" id="4_khixm"]
-[ext_resource type="Shader" uid="uid://cerog158olh2l" path="res://shaders/outline.gdshader" id="5_5xcp3"]
-[ext_resource type="Texture2D" uid="uid://djnfvcfi7v3gm" path="res://art/irasutoya/animal_lion.png" id="6_yda4a"]
-[ext_resource type="Texture2D" uid="uid://c00m7e032hyx2" path="res://art/irasutoya/animal_panda.png" id="7_m1b5j"]
-[ext_resource type="Texture2D" uid="uid://c6excsnsnpm3h" path="res://art/irasutoya/animal_usagi_brown.png" id="8_7gfl4"]
-[ext_resource type="Texture2D" uid="uid://ctud2qa0kn1xt" path="res://art/irasutoya/bird_okameinkogray.png" id="9_lsvf5"]
-[ext_resource type="Texture2D" uid="uid://dudqwn1fqdipi" path="res://art/irasutoya/jitensya_buta.png" id="10_clryr"]
-[ext_resource type="Texture2D" uid="uid://bo2l60nj047ln" path="res://art/irasutoya/penguin03_gentoo.png" id="11_so23v"]
-[ext_resource type="Texture2D" uid="uid://qs0l0ecjpde1" path="res://art/irasutoya/animal_shimauma.png" id="12_wbvc7"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tmshm"]
-shader = ExtResource("5_5xcp3")
-shader_parameter/allow_out_of_bounds = false
-shader_parameter/outline_thickness = 10.0
-shader_parameter/outline_color = Color(0, 0, 0, 1)
+[ext_resource type="PackedScene" uid="uid://ctan4pq3u5ms8" path="res://components/dancing_characters.tscn" id="5_nirea"]
 
 [sub_resource type="Animation" id="Animation_l43rt"]
 length = 0.001
@@ -59,10 +46,6 @@ _data = {
 
 [node name="Level00" type="Node2D"]
 script = ExtResource("1_yh3ol")
-dance_velocity = 2.0
-dance_velocity_range = Vector2(0, 2)
-dance_amplitude = 2.0
-dance_amplitude_range = Vector2(0, 64)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -104,53 +87,8 @@ rotation = 0.11868015
 scale = Vector2(0.610099, 0.610099)
 texture = ExtResource("4_khixm")
 
-[node name="Characters" type="CanvasLayer" parent="."]
+[node name="Characters" parent="." instance=ExtResource("5_nirea")]
 unique_name_in_owner = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Characters"]
-material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(47.000004, 350.00003)
-scale = Vector2(0.42855543, 0.42855543)
-texture = ExtResource("6_yda4a")
-flip_h = true
-
-[node name="Sprite2D4" type="Sprite2D" parent="Characters"]
-material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(163, 350)
-scale = Vector2(0.40516302, 0.40516302)
-texture = ExtResource("7_m1b5j")
-flip_h = true
-
-[node name="Sprite2D5" type="Sprite2D" parent="Characters"]
-material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(243, 354.00003)
-scale = Vector2(0.3827617, 0.3827617)
-texture = ExtResource("8_7gfl4")
-flip_h = true
-
-[node name="Sprite2D9" type="Sprite2D" parent="Characters"]
-material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(585.3137, 344.29016)
-scale = Vector2(0.42871216, 0.42871216)
-texture = ExtResource("12_wbvc7")
-
-[node name="Sprite2D8" type="Sprite2D" parent="Characters"]
-material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(503, 352)
-scale = Vector2(0.40516302, 0.40516302)
-texture = ExtResource("11_so23v")
-
-[node name="Sprite2D7" type="Sprite2D" parent="Characters"]
-material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(432.99997, 357)
-scale = Vector2(0.40516302, 0.40516302)
-texture = ExtResource("10_clryr")
-
-[node name="Sprite2D6" type="Sprite2D" parent="Characters"]
-material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(360.275, 361.99457)
-scale = Vector2(0.3601901, 0.3601901)
-texture = ExtResource("9_lsvf5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
