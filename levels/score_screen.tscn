@@ -1,24 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://c3jnqpoa4hb6y"]
+[gd_scene load_steps=9 format=3 uid="uid://c3jnqpoa4hb6y"]
 
 [ext_resource type="Script" uid="uid://bhl8k7dgmo1mn" path="res://levels/score_screen.gd" id="1_np10t"]
 [ext_resource type="Texture2D" uid="uid://bfbust34twyi6" path="res://art/score_thanks.png" id="2_p2quj"]
 [ext_resource type="Texture2D" uid="uid://c3rodikoe88p1" path="res://art/score_playing.png" id="3_xote1"]
 [ext_resource type="Texture2D" uid="uid://c2q23spgglgr3" path="res://art/score_for.png" id="4_0ogvh"]
-[ext_resource type="Texture2D" uid="uid://d0e7xky2vt6ae" path="res://art/banana_kawa_muke.png" id="6_0ogvh"]
-[ext_resource type="Shader" uid="uid://cerog158olh2l" path="res://shaders/outline.gdshader" id="6_i3r2u"]
-[ext_resource type="Texture2D" uid="uid://o5g7ta0yptjh" path="res://art/irasutoya/jitensya_kuma.png" id="8_i3r2u"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_63pcp"]
-shader = ExtResource("6_i3r2u")
-shader_parameter/allow_out_of_bounds = false
-shader_parameter/outline_thickness = 11.0
-shader_parameter/outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3xtsa"]
-shader = ExtResource("6_i3r2u")
-shader_parameter/allow_out_of_bounds = false
-shader_parameter/outline_thickness = 16.0
-shader_parameter/outline_color = Color(0, 0, 0, 1)
+[ext_resource type="PackedScene" uid="uid://ctan4pq3u5ms8" path="res://components/dancing_characters.tscn" id="5_xote1"]
 
 [sub_resource type="Animation" id="Animation_0ogvh"]
 length = 0.001
@@ -86,30 +72,16 @@ scale = Vector2(0.4986733, 0.4991977)
 texture = ExtResource("2_p2quj")
 
 [node name="ScorePlaying" type="Sprite2D" parent="CanvasLayer/Control"]
-position = Vector2(404.70047, 251.46861)
+position = Vector2(404.70047, 235.46861)
 scale = Vector2(0.59288937, 0.59351283)
 texture = ExtResource("3_xote1")
 
 [node name="ScoreFor" type="Sprite2D" parent="CanvasLayer/Control"]
-position = Vector2(186.70049, 253.46857)
+position = Vector2(186.70049, 237.46857)
 scale = Vector2(0.5928932, 0.59351665)
 texture = ExtResource("4_0ogvh")
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="."]
-
-[node name="BananaKawaMuke" type="Sprite2D" parent="CanvasLayer2"]
-material = SubResource("ShaderMaterial_63pcp")
-position = Vector2(548.00006, 312)
-rotation = 0.016400907
-scale = Vector2(0.4332616, 0.43371716)
-texture = ExtResource("6_0ogvh")
-
-[node name="JitensyaKuma" type="Sprite2D" parent="CanvasLayer2"]
-material = SubResource("ShaderMaterial_3xtsa")
-position = Vector2(69, 306)
-scale = Vector2(0.19395277, 0.19395278)
-texture = ExtResource("8_i3r2u")
-flip_h = true
+[node name="Characters" parent="." instance=ExtResource("5_xote1")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
