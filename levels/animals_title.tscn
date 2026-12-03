@@ -1,0 +1,158 @@
+[gd_scene load_steps=17 format=3 uid="uid://dxik44lia8quf"]
+
+[ext_resource type="Script" uid="uid://pwej31m4i66s" path="res://levels/title.gd" id="1_yh3ol"]
+[ext_resource type="Texture2D" uid="uid://bslprcmpha6rm" path="res://art/ANIMAL.png" id="2_yh3ol"]
+[ext_resource type="Texture2D" uid="uid://dm8vhkh08sx15" path="res://art/WHAT'S.png" id="3_y8swy"]
+[ext_resource type="Texture2D" uid="uid://6vvyevpq01so" path="res://art/THAT.png" id="4_khixm"]
+[ext_resource type="Shader" uid="uid://cerog158olh2l" path="res://shaders/outline.gdshader" id="5_5xcp3"]
+[ext_resource type="Texture2D" uid="uid://djnfvcfi7v3gm" path="res://art/irasutoya/animal_lion.png" id="6_yda4a"]
+[ext_resource type="Texture2D" uid="uid://c00m7e032hyx2" path="res://art/irasutoya/animal_panda.png" id="7_m1b5j"]
+[ext_resource type="Texture2D" uid="uid://c6excsnsnpm3h" path="res://art/irasutoya/animal_usagi_brown.png" id="8_7gfl4"]
+[ext_resource type="Texture2D" uid="uid://ctud2qa0kn1xt" path="res://art/irasutoya/bird_okameinkogray.png" id="9_lsvf5"]
+[ext_resource type="Texture2D" uid="uid://dudqwn1fqdipi" path="res://art/irasutoya/jitensya_buta.png" id="10_clryr"]
+[ext_resource type="Texture2D" uid="uid://bo2l60nj047ln" path="res://art/irasutoya/penguin03_gentoo.png" id="11_so23v"]
+[ext_resource type="Texture2D" uid="uid://qs0l0ecjpde1" path="res://art/irasutoya/animal_shimauma.png" id="12_wbvc7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tmshm"]
+shader = ExtResource("5_5xcp3")
+shader_parameter/allow_out_of_bounds = false
+shader_parameter/outline_thickness = 10.0
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_l43rt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control2/TitleSmash:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(337, 194)]
+}
+
+[sub_resource type="Animation" id="Animation_7tqo7"]
+resource_name = "idle"
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Control2/TitleSmash:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(337, 194), Vector2(337, 185.00002)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l43rt"]
+_data = {
+&"RESET": SubResource("Animation_l43rt"),
+&"idle": SubResource("Animation_7tqo7")
+}
+
+[node name="Level00" type="Node2D"]
+script = ExtResource("1_yh3ol")
+dance_velocity = 2.0
+dance_velocity_range = Vector2(0, 2)
+dance_amplitude = 2.0
+dance_amplitude_range = Vector2(0, 64)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14901961, 0.8, 0.9490196, 1)
+
+[node name="Control2" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleSmash" type="Sprite2D" parent="CanvasLayer/Control2"]
+unique_name_in_owner = true
+position = Vector2(337, 194)
+scale = Vector2(0.4459599, 0.4587321)
+texture = ExtResource("2_yh3ol")
+
+[node name="SuperWord" type="Node2D" parent="CanvasLayer/Control2"]
+
+[node name="TitleSuper" type="Sprite2D" parent="CanvasLayer/Control2/SuperWord"]
+unique_name_in_owner = true
+position = Vector2(196.00002, 73.00001)
+rotation = -0.07858541
+scale = Vector2(0.6100991, 0.6100991)
+texture = ExtResource("3_y8swy")
+
+[node name="TitleWord" type="Sprite2D" parent="CanvasLayer/Control2/SuperWord"]
+unique_name_in_owner = true
+position = Vector2(457.00003, 73.00001)
+rotation = 0.11868015
+scale = Vector2(0.610099, 0.610099)
+texture = ExtResource("4_khixm")
+
+[node name="Characters" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Characters"]
+material = SubResource("ShaderMaterial_tmshm")
+position = Vector2(47.000004, 350.00003)
+scale = Vector2(0.42855543, 0.42855543)
+texture = ExtResource("6_yda4a")
+flip_h = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="Characters"]
+material = SubResource("ShaderMaterial_tmshm")
+position = Vector2(163, 350)
+scale = Vector2(0.40516302, 0.40516302)
+texture = ExtResource("7_m1b5j")
+flip_h = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="Characters"]
+material = SubResource("ShaderMaterial_tmshm")
+position = Vector2(243, 354.00003)
+scale = Vector2(0.3827617, 0.3827617)
+texture = ExtResource("8_7gfl4")
+flip_h = true
+
+[node name="Sprite2D9" type="Sprite2D" parent="Characters"]
+material = SubResource("ShaderMaterial_tmshm")
+position = Vector2(585.3137, 344.29016)
+scale = Vector2(0.42871216, 0.42871216)
+texture = ExtResource("12_wbvc7")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Characters"]
+material = SubResource("ShaderMaterial_tmshm")
+position = Vector2(503, 352)
+scale = Vector2(0.40516302, 0.40516302)
+texture = ExtResource("11_so23v")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Characters"]
+material = SubResource("ShaderMaterial_tmshm")
+position = Vector2(432.99997, 357)
+scale = Vector2(0.40516302, 0.40516302)
+texture = ExtResource("10_clryr")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Characters"]
+material = SubResource("ShaderMaterial_tmshm")
+position = Vector2(360.275, 361.99457)
+scale = Vector2(0.3601901, 0.3601901)
+texture = ExtResource("9_lsvf5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_l43rt")
+}
