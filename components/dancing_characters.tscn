@@ -4,8 +4,8 @@
 [ext_resource type="Shader" uid="uid://cerog158olh2l" path="res://shaders/outline.gdshader" id="1_rju8y"]
 [ext_resource type="Texture2D" uid="uid://djnfvcfi7v3gm" path="res://art/irasutoya/animal_lion.png" id="2_dbcu6"]
 [ext_resource type="Texture2D" uid="uid://c00m7e032hyx2" path="res://art/irasutoya/animal_panda.png" id="3_4yjt7"]
-[ext_resource type="Texture2D" uid="uid://c6excsnsnpm3h" path="res://art/irasutoya/animal_usagi_brown.png" id="4_0paw2"]
 [ext_resource type="Texture2D" uid="uid://qs0l0ecjpde1" path="res://art/irasutoya/animal_shimauma.png" id="5_atdtx"]
+[ext_resource type="Texture2D" uid="uid://dffevifxjh6oo" path="res://art/irasutoya/frog_ushigaeru.png" id="5_dbcu6"]
 [ext_resource type="Texture2D" uid="uid://bo2l60nj047ln" path="res://art/irasutoya/penguin03_gentoo.png" id="6_nlu3s"]
 [ext_resource type="Texture2D" uid="uid://dudqwn1fqdipi" path="res://art/irasutoya/jitensya_buta.png" id="7_pnsbf"]
 [ext_resource type="Texture2D" uid="uid://ctud2qa0kn1xt" path="res://art/irasutoya/bird_okameinkogray.png" id="8_aamun"]
@@ -35,20 +35,13 @@ flip_h = true
 
 [node name="Sprite2D5" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(243, 354.00003)
-scale = Vector2(0.3827617, 0.3827617)
-texture = ExtResource("4_0paw2")
-flip_h = true
-
-[node name="Sprite2D9" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(585.3137, 344.29016)
-scale = Vector2(0.42871216, 0.42871216)
-texture = ExtResource("5_atdtx")
+position = Vector2(228.72383, 383.27615)
+scale = Vector2(0.32138085, 0.32138085)
+texture = ExtResource("5_dbcu6")
 
 [node name="Sprite2D8" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_tmshm")
-position = Vector2(503, 352)
+position = Vector2(499, 352)
 scale = Vector2(0.40516302, 0.40516302)
 texture = ExtResource("6_nlu3s")
 
@@ -63,3 +56,9 @@ material = SubResource("ShaderMaterial_tmshm")
 position = Vector2(360.275, 361.99457)
 scale = Vector2(0.3601901, 0.3601901)
 texture = ExtResource("8_aamun")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Sprite2D6"]
+material = SubResource("ShaderMaterial_tmshm")
+position = Vector2(624.7777, -49.152954)
+scale = Vector2(1.1902387, 1.1902387)
+texture = ExtResource("5_atdtx")
